@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayni · Hoy te ayudo, mañana me ayudas</title>
+<meta name="description" content="Ayni: una forma justa de prestar y de pagar, hecha en Ayacucho.">
+<meta property="og:title" content="Ayni · Hoy te ayudo, mañana me ayudas">
+<meta property="og:description" content="Una forma justa de prestar y de pagar, hecha en Ayacucho.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1a12'/%3E%3Cpath d='M14 50 29 14h7L21 50z' fill='%239be15d'/%3E%3Cpath d='M50 50 35 14h-7l15 36z' fill='%23e9ffd2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d1a12; --ink-2:#33463a; --muted:#5d7064;
+    --lime:#9be15d; --lime-2:#c9f29b; --mint:#e9ffd2; --paper:#f6fbef;
+    --sky:#5fc6e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;
+    background:radial-gradient(1200px 600px at 85% 20%,#e4fbc9 0%,transparent 60%),
+               linear-gradient(160deg,#d6f5b0 0%,#eefbe0 45%,var(--paper) 100%)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(13,26,18,.05) 0 1px,transparent 1px 160px)}
+  nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.02em}
+  .brand svg{width:34px;height:34px}
+  .nav-cta{font-size:14px;font-weight:500;padding:9px 16px;border:1.5px solid var(--ink);border-radius:999px;transition:.2s}
+  .nav-cta:hover{background:var(--ink);color:var(--mint)}
+
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 120px}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink-2);
+    background:rgba(255,255,255,.65);border:1px solid rgba(13,26,18,.1);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#3dbb4f;box-shadow:0 0 0 4px rgba(61,187,79,.2);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(61,187,79,0)}}
+  h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+  h1 .chip{display:inline-flex;vertical-align:middle;width:.95em;height:.72em;border:2px solid var(--ink);border-radius:.16em;margin-right:.18em;
+    background:linear-gradient(90deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(0deg,transparent 45%,var(--ink) 45% 55%,transparent 55%);opacity:.85}
+  .lead{margin-top:22px;max-width:440px;font-size:18px;line-height:1.55;color:var(--ink-2)}
+  .ctas{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:14px 22px;border-radius:12px;transition:.2s}
+  .btn-main{background:var(--ink);color:var(--mint)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(13,26,18,.6)}
+  .btn-ghost{color:var(--ink-2)}
+  .btn-ghost:hover{color:var(--ink)}
+
+  /* ---------- card visual ---------- */
+  .stage{position:relative;height:420px;perspective:1200px}
+  .card{position:absolute;inset:40px 10px auto auto;width:360px;height:228px;border-radius:22px;padding:24px;
+    background:linear-gradient(140deg,#b6ec7f 0%,var(--lime) 55%,#7fcf45 100%);
+    box-shadow:0 50px 80px -30px rgba(13,26,18,.45),inset 0 1px 0 rgba(255,255,255,.5);
+    transform:rotateX(18deg) rotateY(-22deg) rotateZ(12deg);animation:float 6s ease-in-out infinite;transform-style:preserve-3d}
+  @keyframes float{50%{transform:rotateX(18deg) rotateY(-22deg) rotateZ(12deg) translateY(-12px)}}
+  .card .top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:18px}
+  .card .top svg{width:30px;height:30px}
+  .card .label{margin-top:34px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(13,26,18,.6)}
+  .card .amount{font-size:40px;font-weight:600;letter-spacing:-.03em}
+  .card .bar{margin-top:16px;height:8px;border-radius:9px;background:rgba(13,26,18,.15);overflow:hidden}
+  .card .bar b{display:block;height:100%;width:42%;background:var(--ink);border-radius:9px}
+  .card .meta{margin-top:8px;display:flex;justify-content:space-between;font-size:12px;color:rgba(13,26,18,.7)}
+
+  .ticket{position:absolute;left:20px;bottom:40px;width:250px;padding:18px;border-radius:18px;background:#fff;
+    box-shadow:0 30px 60px -25px rgba(13,26,18,.35);transform:rotate(-5deg);animation:float2 7s ease-in-out infinite}
+  @keyframes float2{50%{transform:rotate(-5deg) translateY(10px)}}
+  .ticket .row{display:flex;align-items:center;gap:12px}
+  .ticket .ok{width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:#2f9e3f;font-weight:700}
+  .ticket strong{display:block;font-size:15px}
+  .ticket small{color:var(--muted);font-size:12px}
+  .ticket .line{margin:14px 0 0;padding-top:12px;border-top:1px dashed #d6e2d9;display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+  .blur{position:absolute;right:60px;top:240px;width:280px;height:80px;border-radius:50%;background:rgba(13,26,18,.25);filter:blur(36px)}
+
+  /* ---------- strip ---------- */
+  .strip{position:relative;margin-top:-64px;z-index:2}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:#fff;border-radius:20px;padding:26px;border:1px solid rgba(13,26,18,.06);box-shadow:0 20px 40px -30px rgba(13,26,18,.3)}
+  .tile .n{font-size:13px;font-weight:600;color:#3a8f2f;letter-spacing:.08em}
+  .tile h3{margin-top:10px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .tile p{margin-top:8px;color:var(--muted);line-height:1.5;font-size:15px}
+
+  /* ---------- dark ---------- */
+  .dark{margin-top:96px;background:var(--ink);color:var(--mint);padding:96px 0;position:relative;overflow:hidden}
+  .dark::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(155,225,93,.25),transparent 65%)}
+  .dark .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+  .dark h2{margin-top:14px;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+  .dark p{margin-top:18px;color:#b9d3bf;font-size:17px;line-height:1.6;max-width:480px}
+  .roles{display:grid;gap:12px}
+  .role{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:16px;
+    background:rgba(233,255,210,.06);border:1px solid rgba(233,255,210,.12)}
+  .role span{font-weight:500}
+  .tag{font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+  .tag.open{background:var(--lime);color:var(--ink)}
+  .tag.done{background:rgba(233,255,210,.12);color:#b9d3bf}
+  .dark .btn-main{background:var(--lime);color:var(--ink);margin-top:28px}
+
+  footer{background:var(--ink);color:#7f9886;font-size:14px;border-top:1px solid rgba(233,255,210,.08)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;padding:26px 24px;flex-wrap:wrap}
+
+  @media (max-width:880px){
+    .hero-grid,.dark .wrap{grid-template-columns:1fr}
+    .hero-grid{padding:24px 0 110px}
+    .stage{height:360px}
+    .card{inset:20px 0 auto auto;width:300px;height:196px}
+    .card .amount{font-size:32px}
+    .strip .wrap{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#" aria-label="Ayni">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0d1a12"/><path d="M14 50 29 14h7L21 50z" fill="#9be15d"/><path d="M50 50 35 14h-7l15 36z" fill="#e9ffd2"/><rect x="24" y="36" width="16" height="5" rx="1.5" fill="#9be15d"/></svg>
+        Ayni
+      </a>
+      <a class="nav-cta" href="#equipo">Únete al equipo</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i>Un proyecto desde Ayacucho</span>
+        <h1>Hoy te ayudo,<br>mañana me<br>ayudas.</h1>
+        <p class="lead">En los Andes eso tiene nombre: <strong>ayni</strong>. Estamos construyendo una forma justa de prestar y de pagar, sin letras chiquitas.</p>
+        <div class="ctas">
+          <a class="btn btn-main" href="https://wa.me/51900279980?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Ayni%20y%20quiero%20saber%20m%C3%A1s" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+          <a class="btn btn-ghost" href="mailto:richard.huaman.develop@gmail.com?subject=Quiero%20saber%20m%C3%A1s%20de%20Ayni">o por correo</a>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="blur"></div>
+        <div class="card">
+          <div class="top">
+            Ayni
+            <svg viewBox="0 0 64 64"><path d="M14 50 29 14h7L21 50z" fill="#0d1a12"/><path d="M50 50 35 14h-7l15 36z" fill="#0d1a12" opacity=".55"/></svg>
+          </div>
+          <div class="label">Tu próxima cuota</div>
+          <div class="amount">S/ 48.50</div>
+          <div class="bar"><b></b></div>
+          <div class="meta"><span>5 de 12 pagadas</span><span>Sin sorpresas</span></div>
+        </div>
+        <div class="ticket">
+          <div class="row">
+            <div class="ok">✓</div>
+            <div><strong>Cuota pagada</strong><small>Desde tu celular</small></div>
+          </div>
+          <div class="line"><span>Comprobante</span><span>Enviado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="strip">
+  <div class="wrap">
+    <div class="tile"><div class="n">01 · JUSTO</div><h3>Reglas claras</h3><p>Sabes cuánto pagas desde el primer día. Nada escondido.</p></div>
+    <div class="tile"><div class="n">02 · CERCA</div><h3>Desde tu celular</h3><p>Sin colas ni papeleo. Pagas cuando puedes, donde estés.</p></div>
+    <div class="tile"><div class="n">03 · TRANQUILO</div><h3>Por la vía legal</h3><p>Todo en regla, para quien presta y para quien paga.</p></div>
+  </div>
+</section>
+
+<section class="dark" id="equipo">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Rumbo a Hult Prize 2027</div>
+      <h2>La plataforma ya funciona.<br>Ahora buscamos equipo.</h2>
+      <p>Somos estudiantes de la UNSCH construyendo algo que la gente de nuestra región necesita. Si te mueve el impacto social y quieres sumar desde el inicio, conversemos.</p>
+      <a class="btn btn-main" href="https://wa.me/51900279980?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Ayni%20y%20quiero%20sumarme%20al%20equipo" target="_blank" rel="noopener">Quiero sumarme por WhatsApp →</a>
+      <p style="margin-top:14px;font-size:14px">o escríbenos a <a href="mailto:richard.huaman.develop@gmail.com?subject=Quiero%20sumarme%20a%20Ayni" style="color:var(--lime)">richard.huaman.develop@gmail.com</a></p>
+    </div>
+    <div class="roles">
+      <div class="role"><span>Tecnología y producto</span><em class="tag done">Cubierto</em></div>
+      <div class="role"><span>Legal</span><em class="tag done">Cubierto</em></div>
+      <div class="role"><span>Marketing</span><em class="tag open">Buscamos</em></div>
+      <div class="role"><span>Ciencias económicas</span><em class="tag open">Buscamos</em></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ayni · Ayacucho, Perú</span>
+    <span>Hoy te ayudo, mañana me ayudas.</span>
+  </div>
+</footer>
+
+</body>
+</html>
