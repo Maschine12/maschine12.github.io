@@ -1,0 +1,31 @@
+:root{
+  --night:#0b1624; --navy:#12233a; --line:#22364f; --paper:#f6f3ee; --ink:#0b1624; --amber:#f0a33a; --mist:#9fb0c4;
+  --display:'Instrument Serif',Georgia,serif; --body:'Inter',system-ui,sans-serif;
+  --pad:clamp(20px,6vw,96px); --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+em{font-style:italic;color:var(--amber)}
+
+.label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--amber);margin-bottom:18px}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,4.8vw,68px);line-height:1;letter-spacing:-.01em}
+.body{font-size:16px;line-height:1.7;font-weight:300;color:#4a5566;max-width:46ch;margin-top:22px}
+.mono{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--amber);border-radius:8px;
+  font-family:var(--display);font-size:22px;color:var(--amber);line-height:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border:0;border-radius:999px;cursor:pointer;
+  font-size:13px;font-weight:600;letter-spacing:.02em;transition:transform .3s var(--ease),background .3s,opacity .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn--amber{background:var(--amber);color:var(--night);width:100%}
+.btn--amber:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn--line{background:transparent;border:1px solid var(--ink);color:var(--ink);padding:11px 18px}
+.btn--line:hover{background:var(--ink);color:var(--paper)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
