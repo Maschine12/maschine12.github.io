@@ -89,6 +89,23 @@
 .visit__map{width:100%;aspect-ratio:4/3;border:0;filter:grayscale(1) contrast(1.05) sepia(.15)}
 @media(max-width:860px){.visit{grid-template-columns:1fr}}
 
+/* ── Cierre comercial ── */
+.pitch{background:var(--wineDeep);color:var(--cream);padding:clamp(100px,12vw,170px) var(--pad)}
+.pitch__head{max-width:900px}
+.pitch .h2 em{color:var(--gold);font-style:italic}
+.pitch__list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px);margin:64px 0 60px;padding:0;border-top:1px solid rgba(198,162,107,.25)}
+.pitch__list li{padding-top:26px}
+.pitch__list span{font-family:var(--display);font-style:italic;color:var(--gold);font-size:22px}
+.pitch__list b{display:block;font-family:var(--display);font-weight:500;font-size:28px;margin:10px 0 8px}
+.pitch__list p{font-size:14px;line-height:1.65;opacity:.75}
+.pitch__cta{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.pitch__cta p{font-size:20px;letter-spacing:.06em}
+.pitch__cta small{display:block;font-size:12px;letter-spacing:.08em;opacity:.6;margin-top:6px}
+.btn--gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.btn--gold:hover{background:#dcbd86}
+@media(max-width:900px){.pitch__list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pitch__list{grid-template-columns:1fr}}
+
 /* ── Footer y barra demo ──────────────── */
 .foot{background:var(--ink);color:#a9968a;text-align:center;padding:60px var(--pad) 110px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .foot .mono{color:var(--gold);margin-bottom:18px}

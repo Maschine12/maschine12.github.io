@@ -2,7 +2,7 @@ import config from "../site.config.js";
 import * as S from "./sections.js";
 
 // Orden de la página: se reordena o recorta según el rubro del cliente.
-const LAYOUT = ["header", "hero", "about", "signature", "menu", "quote", "gallery", "reserve", "visit", "footer", "demoBar"];
+const LAYOUT = ["header", "hero", "about", "signature", "menu", "quote", "gallery", "reserve", "visit", "pitch", "footer", "demoBar"];
 
 function applyTheme(t) {
   const r = document.documentElement.style;

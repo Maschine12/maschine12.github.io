@@ -122,6 +122,21 @@ export const visit = ({ contact, brand }) => `
     src="https://www.google.com/maps?q=${encodeURIComponent(contact.mapsQuery)}&output=embed"></iframe>
 </section>`;
 
+export const pitch = ({ pitch }) => pitch ? `
+<section class="pitch" id="tu-web">
+  <div class="pitch__head">
+    <p class="label reveal">${pitch.label}</p>
+    <h2 class="h2 reveal">${pitch.title}</h2>
+  </div>
+  <ol class="pitch__list">
+    ${pitch.points.map(([t, d], i) => `<li class="reveal"><span>0${i + 1}</span><b>${t}</b><p>${d}</p></li>`).join("")}
+  </ol>
+  <div class="pitch__cta reveal">
+    <a class="btn btn--gold" href="${wa(pitch.whatsapp, pitch.message)}" target="_blank" rel="noopener">${pitch.cta}</a>
+    <p>${pitch.phoneLabel}<br><small>${pitch.credit}</small></p>
+  </div>
+</section>` : "";
+
 export const footer = ({ brand }) => `
 <footer class="foot">
   <span class="mono mono--sm">${brand.monogram}</span>

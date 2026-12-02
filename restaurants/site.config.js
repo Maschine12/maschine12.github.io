@@ -124,11 +124,28 @@ export default {
     img("photo-1775513153018-0c7ac7899751", 900),
   ],
 
+  // Cierre comercial: invita al dueño del negocio a escribir
+  pitch: {
+    label: "¿Tienes un restaurante, café o negocio?",
+    title: "Tu negocio puede verse así.<br><em>Y recibir pedidos por WhatsApp.</em>",
+    points: [
+      ["Tu carta en línea", "Platos, precios y fotos que actualizas en minutos."],
+      ["Reservas y pedidos", "Llegan directo a tu WhatsApp, sin comisiones."],
+      ["Apareces en Google", "Ubicación en Google Maps y horarios siempre visibles."],
+      ["Lista en días", "Con tu marca, tus fotos y tu dominio propio."],
+    ],
+    cta: "Escríbeme por WhatsApp",
+    whatsapp: "51900279980",
+    phoneLabel: "900 279 980",
+    message: "Hola Richard, vi la web del restaurante y quiero una así para mi negocio",
+    credit: "Richard Bruno · Ingeniero de Sistemas · Ayacucho, Apurímac, Ica y todo el Perú",
+  },
+
   reserve: {
     label: "Reservas",
     title: "Tu mesa te espera.",
     text: "Reserva en un minuto por WhatsApp. Para grupos de más de 8 personas o eventos privados, escríbenos con anticipación.",
     image: img("photo-1770816307454-892c27fc625e", 2000),
-    message: "Hola, quisiera reservar una mesa en QORI",
+    message: "Hola Richard, probé la reserva en tu web de demostración de restaurante y quiero una web así para mi negocio",
   },
 };
