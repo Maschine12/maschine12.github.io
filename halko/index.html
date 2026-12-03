@@ -151,6 +151,61 @@
   .dato p{font-size:14px;line-height:1.55;color:var(--gris)}
   .dato p strong{color:var(--texto)}
 
+  /* celular */
+  .movil{overflow:hidden;background:radial-gradient(900px 520px at 50% 18%,rgba(242,165,22,.28),transparent 62%),linear-gradient(180deg,#0B1E36 0%,#071426 55%,var(--negro) 100%)}
+  .movil .sec-h{margin:0 auto 56px;text-align:center}
+  .movil .sec-h .eyebrow::after{content:"";width:18px;height:1.5px;background:var(--ambar)}
+  .fones{display:flex;justify-content:center;align-items:flex-start;gap:22px}
+  .fon{width:280px;flex:none;border-radius:34px;padding:10px;background:#0E141D;border:1px solid var(--borde2);box-shadow:0 50px 90px -40px rgba(0,0,0,.9)}
+  .fon:nth-child(2){margin-top:-28px}
+  .pant{border-radius:26px;overflow:hidden;background:var(--negro2);min-height:560px;display:flex;flex-direction:column;position:relative}
+  .pant.clara{background:#F5F3EE;color:#0B1E36}
+  .st{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;font-weight:600}
+  .st i{font-style:normal;letter-spacing:2px;opacity:.8}
+  .pc{padding:8px 16px 0;flex:1}
+  .saludo{font-size:11px;color:var(--gris)} .clara .saludo{color:#5d6b7e}
+  .nom{font-size:15px;font-weight:800;color:var(--ambar);margin-top:2px}
+  .big{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:14px;font-variant-numeric:tabular-nums}
+  .big small{font-size:13px;font-weight:600;color:var(--gris);letter-spacing:0}
+  .lbl{font-size:10.5px;color:var(--gris);margin-top:14px}
+  .acc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding:10px;border-radius:14px;background:#0B1E36}
+  .acc div{text-align:center;font-size:10.5px;color:#fff}
+  .acc b{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:9px;background:var(--ambar);color:#0B1E36;font-size:13px}
+  .promo{margin-top:12px;padding:14px;border-radius:14px;background:var(--ambar);color:#0B1E36;position:relative;overflow:hidden}
+  .promo b{display:block;font-size:13.5px;line-height:1.25;font-weight:800;max-width:150px}
+  .promo span{display:block;font-size:10.5px;margin-top:6px;font-weight:600;text-decoration:underline}
+  .promo::after{content:"";position:absolute;right:-26px;top:-20px;width:110px;height:110px;border-radius:50%;border:16px solid rgba(11,30,54,.16)}
+  .lh{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;font-size:12.5px;font-weight:800}
+  .lh a{font-size:10.5px;color:var(--azul);font-weight:600}
+  .it{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#fff;margin-bottom:6px;font-size:11px}
+  .pant:not(.clara) .it{background:var(--card);border:1px solid var(--borde)}
+  .it .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .it small{display:block;color:#8B95A5;font-size:9.5px;margin-top:2px}
+  .it .der{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .tabbar{display:flex;justify-content:space-around;align-items:center;padding:12px 10px 16px;margin-top:10px;border-top:1px solid rgba(0,0,0,.06)}
+  .pant:not(.clara) .tabbar{border-top-color:var(--borde)}
+  .tabbar i{width:18px;height:18px;border-radius:6px;border:1.6px solid #9aa5b4}
+  .tabbar i.on{width:36px;height:36px;border-radius:50%;border:0;background:var(--ambar);box-shadow:0 6px 16px -4px rgba(242,165,22,.7)}
+  .tope{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  .tope .bt{width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;color:var(--gris)}
+  .tope b{font-size:13px}
+  .sel{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid var(--borde2);color:var(--gris)}
+  .graf{position:relative;margin-top:14px;height:150px}
+  .graf svg{width:100%;height:100%}
+  .tip{position:absolute;left:47%;top:20px;font-size:10px;font-weight:700;background:var(--ambar);color:#0B1E36;padding:3px 7px;border-radius:6px}
+  .dias{display:flex;justify-content:space-between;font-size:9.5px;color:var(--gris2);margin-top:4px;padding:0 2px}
+  .dias b{color:var(--texto)}
+  .linea{margin-top:12px;position:relative;padding-left:20px}
+  .linea::before{content:"";position:absolute;left:6px;top:6px;bottom:10px;width:2px;background:var(--borde2)}
+  .ev{position:relative;padding:0 0 14px;font-size:11.5px}
+  .ev::before{content:"";position:absolute;left:-19px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--card2);border:2px solid var(--borde2)}
+  .ev.ok::before{background:var(--verde);border-color:var(--verde)}
+  .ev.ya::before{background:var(--ambar);border-color:var(--ambar);box-shadow:0 0 0 4px rgba(242,165,22,.2)}
+  .ev small{display:block;color:var(--gris);font-size:10px;margin-top:2px}
+  .resum{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+  .resum div{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--borde);font-size:10px;color:var(--gris)}
+  .resum b{display:block;font-size:17px;color:var(--texto);margin-top:3px}
+
   /* todo en uno */
   .uno{overflow:hidden}
   .uno .eclipse{width:520px;height:520px;right:-330px;top:-150px;transform:scaleX(-1)}
@@ -204,6 +259,8 @@
     .flujo,.pasos{grid-template-columns:1fr 1fr}
     .fp:nth-child(2)::after{display:none}
     nav .links a:not(.cta-nav){display:none}
+    .fones{flex-wrap:wrap}
+    .fon:nth-child(2){margin-top:0}
   }
   @media (max-width:620px){
     section{padding:80px 0}
@@ -219,6 +276,7 @@
     .rec{grid-template-columns:78px repeat(15,1fr);gap:2px}
     .rec i{font-size:0;height:16px}
     .chip-flot{display:none}
+    .fon{width:100%;max-width:300px}
     .dato{flex-direction:column;align-items:flex-start;gap:4px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rev{opacity:1;transform:none}}
@@ -380,6 +438,80 @@
       </div>
       <div class="dato"><b>1 250</b><p><strong>trabajadores de prueba, idénticos al centavo</strong> frente al motor de cálculo anterior, en construcción civil, DL 276, CAS y DL 728.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="movil" id="celular">
+  <div class="wrap">
+    <div class="sec-h rev">
+      <div class="eyebrow">En el celular de cada trabajador</div>
+      <h2>Su asistencia, <span class="ambar">en su bolsillo.</span></h2>
+      <p>Cada trabajador consulta sus marcas y sus tardanzas, y pide sus papeletas desde el celular. Menos consultas y menos papeles en la Oficina de Personal.</p>
+    </div>
+    <div class="fones rev">
+
+      <div class="fon"><div class="pant clara">
+        <div class="st"><span>9:41</span><i>●●● ▮</i></div>
+        <div class="pc">
+          <div class="saludo">Buenos días,</div>
+          <div class="nom">Rosa Quispe</div>
+          <div class="lbl" style="color:#5d6b7e">Días asistidos en noviembre</div>
+          <div class="big" style="margin-top:4px">15 <small style="color:#5d6b7e">de 15</small></div>
+          <div class="acc"><div><b>+</b>Papeleta</div><div><b>✎</b>Justificar</div><div><b>▦</b>Mi récord</div></div>
+          <div class="promo"><b>Este mes no tienes tardanzas.</b><span>Ver mi récord →</span></div>
+          <div class="lh">Mis marcas <a>Ver todas</a></div>
+          <div class="it"><div class="ico" style="background:#e3f6ec;color:#1f9d5c">↘</div><div><b>Entrada</b><small>Hoy · Reloj 1</small></div><div class="der">07:56</div></div>
+          <div class="it"><div class="ico" style="background:#fdf0d6;color:#b77900">↗</div><div><b>Salida</b><small>Ayer · Reloj 1</small></div><div class="der">17:04</div></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      </div></div>
+
+      <div class="fon"><div class="pant">
+        <div class="st"><span>9:41</span><i>●●● ▮</i></div>
+        <div class="pc">
+          <div class="tope"><span class="bt">‹</span><b>Mis tardanzas</b><span class="bt">⋯</span></div>
+          <div class="lbl">Minutos acumulados en noviembre</div>
+          <div class="big" style="margin-top:4px">12′ <small>de 3 tardanzas</small></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:6px"><span class="sel">Semanal ▾</span></div>
+          <div class="graf">
+            <svg viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A516" stop-opacity=".35"/><stop offset="1" stop-color="#F2A516" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="30" x2="240" y2="30"/><line x1="0" y1="75" x2="240" y2="75"/><line x1="0" y1="120" x2="240" y2="120"/></g>
+              <path d="M0 118 C25 112 35 96 55 100 S90 120 112 58 S150 92 172 104 S215 86 240 110 L240 150 L0 150Z" fill="url(#gA)"/>
+              <path d="M0 118 C25 112 35 96 55 100 S90 120 112 58 S150 92 172 104 S215 86 240 110" fill="none" stroke="#F2A516" stroke-width="2.5"/>
+              <line x1="112" y1="58" x2="112" y2="150" stroke="#F2A516" stroke-dasharray="3 3" opacity=".6"/>
+              <circle cx="112" cy="58" r="5" fill="#F2A516" stroke="#0A0F17" stroke-width="2"/>
+            </svg>
+            <span class="tip">6′ · mié</span>
+          </div>
+          <div class="dias"><span>lun</span><span>mar</span><b>mié</b><span>jue</span><span>vie</span></div>
+          <div class="lh">Resumen</div>
+          <div class="resum"><div>Puntual<b class="v">12 días</b></div><div>Tardanza<b class="a">3 días</b></div><div>Papeletas<b>1</b></div><div>Faltas<b>0</b></div></div>
+        </div>
+        <div class="tabbar"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div></div>
+
+      <div class="fon"><div class="pant">
+        <div class="st"><span>9:41</span><i>●●● ▮</i></div>
+        <div class="pc">
+          <div class="tope"><span class="bt">‹</span><b>Papeleta de salida</b><span class="bt">⋯</span></div>
+          <div class="it" style="margin-top:16px"><div class="ico" style="background:rgba(47,111,184,.2);color:#6FA6E8">⧗</div><div><b>Trámite personal</b><small>Hoy · 10:30 a 11:30</small></div><div class="der" style="color:#6FA6E8;font-size:10px">En curso</div></div>
+          <div class="lbl">Tiempo fuera, según el biométrico</div>
+          <div class="big" style="margin-top:4px">48′ <small>de 60′ autorizados</small></div>
+          <div class="lh">Seguimiento</div>
+          <div class="linea">
+            <div class="ev ok"><b>Solicitada</b><small>Hoy, 09:12</small></div>
+            <div class="ev ok"><b>Firmada por el trabajador</b><small>Hoy, 09:15</small></div>
+            <div class="ev ok"><b>Salida marcada</b><small>10:32 · Reloj 1</small></div>
+            <div class="ev ya"><b>Retorno marcado</b><small>11:20 · Reloj 1</small></div>
+            <div class="ev"><b>Conformidad del jefe</b><small>Pendiente</small></div>
+          </div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+      </div></div>
+
+    </div>
+    <p class="ejemplo" style="text-align:center;margin-top:28px">Vista de ejemplo con datos ficticios.</p>
   </div>
 </section>
 
