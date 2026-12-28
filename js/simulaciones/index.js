@@ -1,0 +1,45 @@
+/* Cada simulación es un archivo aparte y se descarga solo cuando se abre. */
+const INFO = {
+  cluster: ['Apaga un servidor', 'Tres servidores Proxmox con Kubernetes. Apaga uno y los servicios se mudan solos. Aquí va acelerado: en un corte real toma unos minutos.', 'p-cluster'],
+  migracion: ['Muda un sistema con un corte de minutos', 'Así pasaron 9 entidades al clúster, copiando en vivo y pausando solo al final: de 2 a 8 minutos.', 'c-migracion'],
+  fuga: ['Llena la memoria y arréglala', 'El error que llevó un servidor Go a 2,3 GB. La curva es una simulación; en producción el promedio bajó de 236 a 44 MB.', 'c-leak'],
+  marcaciones: ['Corta el internet de una sede', 'El reloj guarda las marcaciones y el servidor las recupera sin duplicarlas.', 'c-marc'],
+  resolucion: ['Intenta numerar sin firmas', 'Las reglas legales viven en el servidor, no en los botones.', 'c-res'],
+};
+
+export function iniciar() {
+  const sec = document.getElementById('simulaciones');
+  if (!sec) return;
+  const tabs = [...sec.querySelectorAll('[data-sim]')], lienzo = sec.querySelector('.sim-lienzo');
+  const tit = sec.querySelector('.sim-t'), txt = sec.querySelector('.sim-d'), caso = sec.querySelector('.sim-caso');
+  const hechas = {}; let actual = null, enPantalla = false;
+
+  async function abrir(id, foco) {
+    if (!INFO[id]) return;
+    actual = id;
+    tabs.forEach(t => { const on = t.dataset.sim === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) { lienzo.setAttribute('aria-labelledby', t.id); if (foco) t.focus(); } });
+    [tit.textContent, txt.textContent] = INFO[id]; caso.href = '#' + INFO[id][2];
+    if (!hechas[id]) {
+      const caja = hechas[id] = document.createElement('div');
+      caja.className = 'sim sim-' + id; lienzo.append(caja);
+      try { (await import(`./${id}.js`)).default(caja, () => enPantalla && actual === id && !document.hidden); }
+      catch (e) { caja.remove(); delete hechas[id]; if (actual === id) txt.textContent = 'No se pudo cargar esta simulación. Revisa tu conexión y vuelve a elegirla.'; return; }
+    }
+    Object.entries(hechas).forEach(([k, c]) => { c.hidden = k !== actual; });
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => abrir(t.dataset.sim));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); abrir(tabs[(i + d + tabs.length) % tabs.length].dataset.sim, true); }
+    });
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-probar]');
+    if (!b) return;
+    document.dispatchEvent(new Event('cerrar-panel'));
+    abrir(b.dataset.probar); sec.scrollIntoView();
+  });
+  new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; if (enPantalla && !actual) abrir('cluster'); }, { rootMargin: '200px' }).observe(sec);
+}
