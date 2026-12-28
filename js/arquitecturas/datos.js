@@ -1,0 +1,60 @@
+/* Recorrido de cada proyecto: [icono de lucide, título, explicación] */
+export const RECORRIDOS = {
+  'p-supervision': ['De la obra al mapa', [
+    ['smartphone', 'Personal en obra', 'Registra fotos de avance, ubicación y asistencia desde la app en Flutter.'],
+    ['shield-check', 'Acceso por roles', 'Entra con su cuenta institucional y solo ve lo que le corresponde.'],
+    ['server', 'API en Go', 'Recibe los datos, los valida y también publica la API de datos abiertos.'],
+    ['database', 'PostgreSQL y MinIO', 'Los datos van a la base; las fotos y los expedientes, al almacén de archivos.'],
+    ['map', 'Mapa y tableros', 'El avance físico y presupuestal se ve en un mapa 3D y en dashboards hechos con Next.js.'],
+  ]],
+  'p-siscore': ['De la huella al reporte', [
+    ['fingerprint', 'Reloj o celular', 'El personal marca en un reloj ZKTeco o, si hace teletrabajo, en la app con foto y GPS.'],
+    ['router', 'Servidor en Go', 'Habla el protocolo de los relojes (ADMS) y recibe cada marcación.'],
+    ['refresh-cw', 'Recuperación', 'Si una sede estuvo sin internet, pide su historial y descarta lo repetido.'],
+    ['database', 'PostgreSQL', 'Guarda marcaciones, papeletas digitales y permisos.'],
+    ['file-text', 'Recursos Humanos', 'Consulta la asistencia de todas las sedes y genera reportes.'],
+  ]],
+  'p-intranet': ['Un solo inicio de sesión', [
+    ['user', 'Trabajador', 'Abre cualquier sistema de la institución.'],
+    ['key-round', 'Zitadel', 'Comprueba su identidad con OIDC y PKCE. La contraseña no pasa por cada sistema.'],
+    ['layout-dashboard', 'Sistemas conectados', 'Reciben la identidad y aplican los permisos de esa persona.'],
+    ['radio', 'Kafka', 'Si cambia de cuenta, un evento avisa a los demás sistemas.'],
+    ['zap', 'Navegador al día', 'El aviso llega por SSE y la sesión se actualiza al instante, sin recargar.'],
+  ]],
+  'p-glpi': ['La vida de un ticket', [
+    ['message-square', 'Reporte', 'Una persona avisa que algo falla.'],
+    ['ticket', 'Ticket', 'El caso queda registrado, con su categoría y prioridad.'],
+    ['monitor', 'Equipo asociado', 'Se vincula con el equipo del inventario para ver su historial.'],
+    ['wrench', 'Atención', 'El técnico trabaja el caso y deja anotado lo que hizo.'],
+    ['circle-check', 'Cierre', 'La solución queda documentada para la próxima vez.'],
+  ]],
+  'p-obs': ['De la métrica a la causa', [
+    ['server', 'Servicios en Go', 'Cada instancia publica su memoria y sus goroutines.'],
+    ['activity', 'Prometheus', 'Recoge y guarda esas métricas en el tiempo.'],
+    ['chart-line', 'Grafana', 'Un script genera un tablero por cada instancia.'],
+    ['triangle-alert', 'Leak detector', 'Calcula cuántos minutos faltan para que una fuga tumbe el servicio.'],
+    ['search', 'pprof', 'Muestra la función culpable. Así encontré la fuga que redujo el heap 81 %.'],
+  ]],
+  'p-cluster': ['Del usuario al respaldo', [
+    ['users', 'Usuarios', 'Entran siempre a la misma dirección.'],
+    ['network', 'IP virtual', 'La atiende un servidor vivo. Si ese cae, otro toma su lugar.'],
+    ['boxes', 'Kubernetes', 'Seis nodos k3s sobre tres Proxmox ejecutan los servicios y los reubican si hace falta.'],
+    ['database', 'PostgreSQL y Longhorn', 'Bases administradas con CloudNativePG y discos replicados.'],
+    ['hard-drive', 'Respaldo cada 4 horas', 'Las bases se copian al almacenamiento SAN.'],
+    ['cloud-upload', 'AWS S3 cada noche', 'Una copia cifrada sale del edificio. Si algo falla, llega una alerta.'],
+  ]],
+  'p-gitops': ['Un cambio llega a producción', [
+    ['git-branch', 'Git', 'El estado deseado vive en un repositorio, con historial y revisión.'],
+    ['refresh-cw', 'Argo CD', 'Compara el repositorio con el clúster y aplica la diferencia.'],
+    ['shield-check', 'Kyverno', 'Rechaza lo que no cumple las políticas.'],
+    ['boxes', 'k3s', 'Despliega la versión nueva. Para volver atrás, se revierte el cambio en Git.'],
+    ['lock', 'WireGuard', 'Une las sedes por una red privada para replicar documentos.'],
+  ]],
+  'p-firmador': ['Cómo se firma un PDF', [
+    ['file-text', 'Documento', 'El programa abre el PDF y reserva el espacio de la firma.'],
+    ['hash', 'Huella digital', 'Calcula un resumen único: si cambia una letra, cambia el resumen.'],
+    ['id-card', 'DNI electrónico', 'El chip firma ese resumen por PKCS#11. La clave nunca sale de la tarjeta.'],
+    ['file-signature', 'PAdES', 'La firma y el certificado quedan dentro del PDF.'],
+    ['badge-check', 'Validación', 'Se comprueba la cadena de certificados y que ninguno esté revocado.'],
+  ]],
+};

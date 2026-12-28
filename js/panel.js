@@ -1,4 +1,5 @@
 import { recolor, iconos } from './marca.js';
+import { recorrido, detener } from './arquitecturas/index.js';
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function iniciarPanel() {
@@ -19,6 +20,8 @@ export function iniciarPanel() {
     var link = card.querySelector('.visit');
     body.innerHTML = (cover ? '<div class="dw-cover">' + cover.innerHTML + '</div>' : '') +
       '<h3 id="dw-title">' + h.innerHTML + '</h3>' + more.innerHTML + (link ? '<p><a class="btn primary" target="_blank" rel="noopener" href="' + link.href + '">' + link.textContent + ' ↗</a></p>' : '');
+    var rec = recorrido(card.id), tech = body.querySelector('.tech');
+    if (rec) { if (tech) tech.before(rec); else body.append(rec); }
     iconos();
     recolor(); bindTabs(body);
     if (reduce) body.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
@@ -27,6 +30,7 @@ export function iniciarPanel() {
     history.replaceState(null, '', '#' + card.id);
   }
   function close() {
+    detener();
     dw.classList.remove('open'); dw.setAttribute('aria-hidden', 'true'); scrim.hidden = true;
     document.body.classList.remove('lock'); if (last) last.focus();
     history.replaceState(null, '', location.pathname);

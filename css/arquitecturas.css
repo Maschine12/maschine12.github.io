@@ -1,0 +1,21 @@
+/* Recorrido interactivo dentro del panel de cada proyecto */
+.rec{border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:18px;margin:22px 0}
+.rec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.rec-h h4{margin:0;font:700 18px/1.3 var(--f-head)}
+.rec ol{list-style:none;margin:0;padding:0}
+.rec li{position:relative}
+.rec li:not(:last-child)::before,.rec li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:-6px;width:2px;background:var(--border)}
+.rec li::after{background:var(--orange)!important;transform:scaleY(0);transform-origin:top;transition:transform .5s ease}
+.rec li.ok::after{transform:scaleY(1)}
+.rec-b{display:flex;align-items:center;gap:14px;width:100%;padding:3px 0;min-height:50px;border:0;background:none;color:var(--muted);font:600 16px var(--f-body);text-align:left;cursor:pointer;border-radius:10px}
+.rec-b:hover,.rec li.on .rec-b,.rec li.ok .rec-b{color:var(--text)}
+.rec-b:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rec-i{position:relative;z-index:1;width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;border:2px solid var(--border);background:var(--surface);transition:background .3s,border-color .3s,color .3s}
+.rec-i svg{width:20px;height:20px}
+.rec li.ok .rec-i{border-color:var(--orange)}
+.rec li.on .rec-i{background:var(--orange);border-color:var(--orange);color:#171717}
+.rec-d{display:grid;grid-template-rows:0fr;padding-left:58px;opacity:0;transition:grid-template-rows .35s ease,opacity .25s}
+.rec li.on .rec-d{grid-template-rows:1fr;opacity:1}
+.rec-d p{overflow:hidden;margin:0;color:var(--muted)}
+.rec li.on .rec-d p{padding-bottom:12px}
+@media (prefers-reduced-motion:reduce){.rec *,.rec *::after{transition:none!important}}
