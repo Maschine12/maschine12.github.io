@@ -1,0 +1,78 @@
+/* Mosaico de proyectos */
+.pgrid{grid-template-columns:repeat(6,1fr);gap:18px}
+.pcard{--tinta:#fff;--suave:rgba(255,255,255,.82);grid-column:span 3;height:560px;border:0;border-radius:26px;background:#1d1f25;color:var(--tinta);cursor:pointer}
+.pcard.a2{grid-column:span 2}.pcard.a4{grid-column:span 4}
+.filtrado .pcard{grid-column:span 3}
+.t-naranja{--tinta:#171717;--suave:#2b1409;background:linear-gradient(140deg,#ff8248,#F25623 60%,#dd460f)}
+.t-crema{--tinta:#171717;--suave:#44403b;background:linear-gradient(160deg,#faf7f2,#e6dfd4)}
+.t-azul{background:linear-gradient(140deg,#3f74ee,#2450bd 60%,#183a92)}
+.t-negro{background:linear-gradient(150deg,#2c2f38,#16171c);box-shadow:inset 0 0 0 1px #3a3e49}
+.pcard:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.75)}
+.pcard::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.2),transparent 50%)}
+.pcard:focus-within{outline:3px solid var(--orange);outline-offset:4px}
+
+.pcard .pbody{position:relative;z-index:2;padding:26px;order:-1;flex:1;pointer-events:none}
+.pcard .pbody a,.pcard .pbody button,.pcard .lg{pointer-events:auto}
+.pcard .badge{position:static;align-self:flex-start;margin-bottom:14px;padding:0;border:0;background:none;backdrop-filter:none;color:var(--suave);font-size:12.5px}
+.pcard .pbody h3{display:block;margin:0 0 10px;font:400 clamp(30px,2.9vw,40px)/1.12 Anton,Impact,sans-serif;letter-spacing:.2px}
+.pcard .pbody h3 .ico{display:none}
+.pcard .pbody>p{flex:none;max-width:400px;color:var(--suave);font-size:15.5px;line-height:1.5}
+.pcard .logos{margin:auto 0 14px;gap:6px}
+.pcard .lg{width:36px;height:36px;border:0;background:#17181c}
+.pcard .more-btn{background:var(--tinta);color:#171717;border-radius:12px;padding:11px 16px}
+.t-naranja .more-btn,.t-crema .more-btn{color:#fff}
+.pcard .visit{color:var(--tinta);border-bottom-color:currentColor}
+
+/* imagen: pantalla inclinada que se endereza al pasar el mouse */
+.pcard .cover{position:absolute;z-index:1;height:auto;border:0;overflow:visible;background:none;perspective:1100px;left:26px;right:26px;top:182px;bottom:112px}
+.pcard .cover>svg:not(.phone),.pcard .browser{transform:rotateX(16deg) rotateZ(-4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .cover>svg:not(.phone),.pcard:hover .browser{transform:rotateX(0) rotateZ(0)}
+.pcard .cover>svg:not(.phone){height:auto;width:100%;aspect-ratio:400/220;background:#121317;border-radius:16px;box-shadow:0 30px 50px -22px rgba(0,0,0,.7)}
+.pcard .browser{left:0;right:0;top:0;border-radius:12px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)}
+.pcard .logos,.pcard .pact{position:relative}
+
+/* anchas: texto a la izquierda, imagen grande a la derecha */
+.a4 .pbody{max-width:44%}
+.a4 .cover{left:43%;right:-7%;top:74px;bottom:0}
+.a4 .cover>svg:not(.phone),.a4 .browser{transform:rotateY(-24deg) rotateX(9deg) rotateZ(3deg)}
+.a4:hover .cover>svg:not(.phone),.a4:hover .browser{transform:rotateY(-10deg) rotateX(3deg) translateX(-14px)}
+.a4 .cover .phone{right:auto;left:-26px;bottom:26px;width:128px}
+.a4:hover .phone{transform:translateY(-14px) rotate(-4deg)}
+
+/* SISCORE: el celular es la imagen, sin marco */
+#p-siscore .cover{top:178px;bottom:auto}
+#p-siscore .cover>svg{background:none;box-shadow:none;width:118%;margin-left:-9%;transform:none}
+#p-siscore:hover .cover>svg{transform:translateY(-8px) scale(1.03)}
+
+.filtrado .a4 .pbody{max-width:none}
+.filtrado .a4 .cover{left:26px;right:26px;top:182px;bottom:112px}
+.filtrado .a4 .cover .phone{left:auto;right:0;bottom:-10px;width:104px}
+.pcard:not(.a4) .cover{max-height:250px}
+.a3 .cover{left:25%;right:4%;top:160px}
+.a4 .pact{justify-content:flex-start;gap:18px}
+#p-cluster .cover{left:42%;right:3%;top:120px}
+#p-intranet .cover{top:218px}
+#p-intranet .browser{height:205px}
+.filtrado .pcard:not(#p-siscore) .cover{left:25%;right:4%;top:178px;bottom:auto}
+.filtrado .pcard .browser{height:235px}
+
+@media (min-width:1320px){.pgrid{margin-inline:calc((1088px - 1280px)/2)}}
+@media (max-width:1000px){
+  .pcard.a2,.pcard.a3,.pcard.a4,.filtrado .pcard{grid-column:span 3}
+  .a4 .pbody{max-width:none}
+  .pcard:not(#p-siscore) .cover{left:14%;right:4%;top:215px;bottom:auto}
+  .pcard .browser{height:200px}
+  .a4 .cover .phone{left:-40px;bottom:auto;top:40px;width:96px}
+}
+@media (max-width:700px){
+  .pgrid{grid-template-columns:1fr}
+  .pcard.a2,.pcard.a3,.pcard.a4,.filtrado .pcard{grid-column:auto;height:auto;min-height:0}
+  .pcard .pbody{padding:22px;order:0}
+  .pcard:not(#p-siscore) .cover,.pcard .cover,.pcard.a4 .cover,.a3 .cover,#p-cluster .cover,#p-intranet .cover,#p-siscore .cover,.filtrado .pcard .cover,.filtrado .pcard:not(#p-siscore) .cover{position:relative;inset:auto;margin:26px 20px 0;max-height:none}
+  .pcard .browser{position:relative;transform:none;height:auto!important}
+  .pcard .cover>svg:not(.phone),.a4 .cover>svg:not(.phone){transform:none}
+  .pcard.a4 .cover .phone{left:auto;right:-8px;top:auto;bottom:-24px;width:84px}
+  .pcard .logos{margin-top:4px}
+}
+@media (min-width:701px) and (max-width:1000px){.pcard .logos{gap:4px}.pcard .lg{width:32px;height:32px}.pcard .lg img{width:19px;height:19px}#p-supervision .cover{top:190px}}
+@media (min-width:701px){.filtrado .a4 .cover .phone{left:-52px;right:auto;top:48px;bottom:auto;width:96px}}

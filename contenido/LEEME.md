@@ -5,7 +5,7 @@
 | Quiero cambiar | Archivo |
 |---|---|
 | Portada, botones, contacto | `perfil.json` |
-| Un proyecto (agregar, quitar, ordenar) | `proyectos.json` y su dibujo en `portadas/` |
+| Un proyecto (agregar, quitar, ordenar, `tema` de color y `ancho` 2, 3 o 4) | `proyectos.json` y su dibujo en `portadas/` |
 | Un caso real | `casos.json` y, si lleva, su figura en `figuras/` |
 | Tecnologías y sus logos | `stack.json` y `tecnologias.json` |
 | Un diagrama | `js/diagramas/` (un archivo de datos por diagrama, sumado en `index.js`) |

@@ -21,7 +21,7 @@
 
 /* Logos flotantes de la portada */
 .flota{position:absolute;display:grid;place-items:center;width:12%;aspect-ratio:1;border-radius:24%;background:#fff;box-shadow:0 16px 30px -12px rgba(23,23,23,.55);transform:rotate(var(--g))}
-.photo .flota img{width:58%;height:58%;animation:none}
+.flota img{width:58%;height:58%}
 @media (prefers-reduced-motion:no-preference){
   .flota{animation:flota 5s ease-in-out infinite alternate;animation-delay:var(--d)}
   @keyframes flota{to{transform:translateY(-14px) rotate(calc(var(--g) * -1))}}

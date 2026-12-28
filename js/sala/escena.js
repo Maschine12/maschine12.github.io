@@ -64,7 +64,7 @@ export async function crearEscena(caja, { alternar, quieto }) {
   const geo = new RoundedBoxGeometry(.76, .76, .76, 4, .12);
   const cubos = LOGOS.map(([slug, color], i) => {
     const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 });
-    texturaLogo(slug, color, true).then(t => { mat.map = t; mat.emissiveMap = t; mat.emissive.set(0xffffff); mat.emissiveIntensity = .12; mat.needsUpdate = true; });
+    texturaLogo(slug, color, '#ffffff').then(t => { mat.map = t; mat.emissiveMap = t; mat.emissive.set(0xffffff); mat.emissiveIntensity = .12; mat.needsUpdate = true; });
     const c = new THREE.Mesh(geo, mat); esc.add(c);
     return { c, mat, casa: i % 3, rack: i % 3, de: new THREE.Vector3(), a: new THREE.Vector3(), t: 1, espera: 0, fase: i * 1.7 };
   });

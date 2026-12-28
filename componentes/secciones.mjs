@@ -16,7 +16,7 @@ export const portada = p => `<header class="hero">
       <p class="frase">${p.frase}</p>
       ${botones(p.botones)}
     </div>
-    <figure class="photo"><img src="${p.foto.recorte}" alt="${p.foto.alt}" width="800" height="800" fetchpriority="high">${p.flotantes.map(f => `<span class="flota" style="left:${f.x}%;top:${f.y}%;--g:${f.giro}deg;--d:-${f.retraso}s"><img src="https://cdn.simpleicons.org/${f.logo}" alt="" width="40" height="40"></span>`).join('')}</figure>
+    <div class="cubo" id="cubo" role="img" aria-label="Cubo con los logos de las tecnologías que uso">${p.flotantes.map(f => `<span class="flota" style="left:${f.x}%;top:${f.y}%;--g:${f.giro}deg;--d:-${f.retraso}s"><img src="https://cdn.simpleicons.org/${f.logo}" alt="" width="40" height="40"></span>`).join('')}</div>
     <div class="hero-lado">
       <div class="destacado">
         <p class="rot">${p.destacado.rotulo}</p>
@@ -28,8 +28,8 @@ export const portada = p => `<header class="hero">
   </div>
   <div class="hero-pie">
     <p class="lead">${p.presentacion}</p>
-    <div><p class="role">${p.especialidad}</p>
-    <p class="status"><span class="dot"></span>${p.estado}</p></div>
+    <div class="quien"><img src="${p.foto.url}" alt="${p.foto.alt}" width="64" height="64"><div><p class="role">${p.especialidad}</p>
+    <p class="status"><span class="dot"></span>${p.estado}</p></div></div>
   </div>
 </header>`;
 

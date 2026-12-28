@@ -7,8 +7,7 @@
   "estado": "Disponible en todo el Perú y el extranjero: presencial, híbrido o remoto",
   "foto": {
     "url": "assets/foto-richard.jpg",
-    "alt": "Richard Bruno Huaman Peralta, desarrollador Full-Stack y Backend en Perú",
-    "recorte": "assets/richard-recorte.webp"
+    "alt": "Richard Bruno Huaman Peralta, desarrollador Full-Stack y Backend en Perú"
   },
   "botones": [
     {
@@ -85,29 +84,29 @@
   "flotantes": [
     {
       "logo": "kubernetes",
-      "x": 12,
-      "y": 16,
+      "x": 22,
+      "y": 24,
       "giro": -9,
       "retraso": 0
     },
     {
       "logo": "go",
-      "x": 7,
-      "y": 42,
+      "x": 18,
+      "y": 56,
       "giro": 8,
       "retraso": 2
     },
     {
       "logo": "postgresql",
-      "x": 76,
-      "y": 10,
+      "x": 66,
+      "y": 22,
       "giro": 9,
       "retraso": 1
     },
     {
       "logo": "flutter",
-      "x": 79,
-      "y": 36,
+      "x": 62,
+      "y": 58,
       "giro": -8,
       "retraso": 3
     }

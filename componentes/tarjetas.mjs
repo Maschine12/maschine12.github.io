@@ -4,9 +4,10 @@ import { accesos, caja, etiquetas, filaLogos, icono, verMas } from './basicos.mj
 
 export function tarjetaProyecto(p) {
   const sitio = p.sitio ? `<a class="visit" href="${p.sitio.url}" target="_blank" rel="noopener">${p.sitio.texto}${icono('arrow-up-right')}</a>` : '';
-  return `<article class="pcard reveal" data-cat="${p.filtros.join(' ')}" id="${p.id}">
-      <div class="cover">${leerTexto(`contenido/portadas/${p.id.slice(2)}.html`)}<span class="badge">${p.etiqueta}</span></div>
+  return `<article class="pcard reveal t-${p.tema} a${p.ancho}" data-cat="${p.filtros.join(' ')}" id="${p.id}">
+      <div class="cover">${leerTexto(`contenido/portadas/${p.id.slice(2)}.html`)}</div>
       <div class="pbody">
+        <span class="badge">${p.etiqueta}</span>
         <h3>${caja(p.icono)}${p.titulo}</h3>
         <p>${p.resumen}</p>
         ${filaLogos(p.logos)}

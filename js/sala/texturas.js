@@ -25,11 +25,11 @@ export const texturaRack = nombre => lienzo(512, 1075, (x, w, a) => {
 export const texturaPiso = () => { const t = lienzo(256, 256, (x, w) => { x.fillStyle = '#1d2029'; x.fillRect(0, 0, w, w); x.strokeStyle = '#3d4454'; x.lineWidth = 5; x.strokeRect(0, 0, w, w); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(32, 22); return t; };
 export const texturaBrillo = () => lienzo(128, 128, x => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
 
-/** Logo oficial (Simple Icons) convertido en textura, con o sin fondo */
+/** Logo oficial (Simple Icons) convertido en textura, con color de fondo o sin él */
 export async function texturaLogo(slug, color, fondo) {
   const svg = (await (await fetch(`https://cdn.simpleicons.org/${slug}/${color}`)).text()).replace('<svg ', '<svg width="256" height="256" ');
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), i = new Image();
   i.src = url; await i.decode();
-  const t = lienzo(256, 256, x => { if (fondo) { x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 256); x.drawImage(i, 52, 52, 152, 152); } else x.drawImage(i, 0, 0, 256, 256); });
+  const t = lienzo(256, 256, x => { if (fondo) { x.fillStyle = fondo; x.fillRect(0, 0, 256, 256); x.drawImage(i, 52, 52, 152, 152); } else x.drawImage(i, 0, 0, 256, 256); });
   URL.revokeObjectURL(url); return t;
 }

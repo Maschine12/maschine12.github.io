@@ -64,7 +64,9 @@
       "sitio": {
         "url": "https://supervision.regionayacucho.gob.pe/",
         "texto": "Ver sitio"
-      }
+      },
+      "tema": "naranja",
+      "ancho": 4
     },
     {
       "id": "p-siscore",
@@ -102,7 +104,9 @@
         "texto": "Vía intranet (SSO)"
       },
       "diagrama": "asistencia",
-      "simulacion": "marcaciones"
+      "simulacion": "marcaciones",
+      "tema": "crema",
+      "ancho": 2
     },
     {
       "id": "p-intranet",
@@ -138,63 +142,9 @@
         "url": "https://intranet.regionayacucho.gob.pe/",
         "texto": "Ver sitio"
       },
-      "diagrama": "acceso"
-    },
-    {
-      "id": "p-glpi",
-      "titulo": "GLPI: mesa de ayuda TI",
-      "icono": "life-buoy",
-      "filtros": [
-        "devops"
-      ],
-      "etiqueta": "ITSM",
-      "resumen": "Tickets, incidencias e inventario de TI de toda la institución.",
-      "logos": [
-        "PHP",
-        "MariaDB",
-        "Docker",
-        "Nginx"
-      ],
-      "detalle": [
-        "Implementé y desplegué GLPI como mesa de ayuda e inventario de TI: gestión de tickets e incidencias y control de activos, publicado detrás de Nginx en Docker."
-      ],
-      "tecnologias": [
-        "PHP",
-        "MariaDB",
-        "Docker",
-        "Nginx"
-      ],
-      "sitio": {
-        "url": "https://glpi.regionayacucho.gob.pe/",
-        "texto": "Ver sitio"
-      }
-    },
-    {
-      "id": "p-obs",
-      "titulo": "Observabilidad",
-      "icono": "activity",
-      "filtros": [
-        "devops",
-        "backend"
-      ],
-      "etiqueta": "−81 % RAM",
-      "resumen": "Prometheus + Grafana para decenas de instancias en sedes y hospitales.",
-      "logos": [
-        "Prometheus",
-        "Grafana",
-        "Go",
-        "Docker"
-      ],
-      "detalle": [
-        "Monitoreo de las instancias de un sistema de gestión documental en sedes, hospitales y redes de salud. Dashboards generados por script, uno por instancia, y un panel \"leak detector\" que proyecta minutos hasta la caída."
-      ],
-      "tecnologias": [
-        "Prometheus",
-        "Grafana",
-        "Go",
-        "Docker"
-      ],
-      "simulacion": "fuga"
+      "diagrama": "acceso",
+      "tema": "negro",
+      "ancho": 2
     },
     {
       "id": "p-cluster",
@@ -230,7 +180,38 @@
         "OpenTofu"
       ],
       "simulacion": "cluster",
-      "diagrama": "cluster"
+      "diagrama": "cluster",
+      "tema": "azul",
+      "ancho": 4
+    },
+    {
+      "id": "p-obs",
+      "titulo": "Observabilidad",
+      "icono": "activity",
+      "filtros": [
+        "devops",
+        "backend"
+      ],
+      "etiqueta": "−81 % RAM",
+      "resumen": "Prometheus + Grafana para decenas de instancias en sedes y hospitales.",
+      "logos": [
+        "Prometheus",
+        "Grafana",
+        "Go",
+        "Docker"
+      ],
+      "detalle": [
+        "Monitoreo de las instancias de un sistema de gestión documental en sedes, hospitales y redes de salud. Dashboards generados por script, uno por instancia, y un panel \"leak detector\" que proyecta minutos hasta la caída."
+      ],
+      "tecnologias": [
+        "Prometheus",
+        "Grafana",
+        "Go",
+        "Docker"
+      ],
+      "simulacion": "fuga",
+      "tema": "crema",
+      "ancho": 3
     },
     {
       "id": "p-gitops",
@@ -259,7 +240,40 @@
         "Rust",
         "GitHub Actions"
       ],
-      "diagrama": "cluster"
+      "diagrama": "cluster",
+      "tema": "naranja",
+      "ancho": 3
+    },
+    {
+      "id": "p-glpi",
+      "titulo": "GLPI: mesa de ayuda TI",
+      "icono": "life-buoy",
+      "filtros": [
+        "devops"
+      ],
+      "etiqueta": "ITSM",
+      "resumen": "Tickets, incidencias e inventario de TI de toda la institución.",
+      "logos": [
+        "PHP",
+        "MariaDB",
+        "Docker",
+        "Nginx"
+      ],
+      "detalle": [
+        "Implementé y desplegué GLPI como mesa de ayuda e inventario de TI: gestión de tickets e incidencias y control de activos, publicado detrás de Nginx en Docker."
+      ],
+      "tecnologias": [
+        "PHP",
+        "MariaDB",
+        "Docker",
+        "Nginx"
+      ],
+      "sitio": {
+        "url": "https://glpi.regionayacucho.gob.pe/",
+        "texto": "Ver sitio"
+      },
+      "tema": "negro",
+      "ancho": 3
     },
     {
       "id": "p-firmador",
@@ -278,7 +292,9 @@
       ],
       "tecnologias": [
         "Rust"
-      ]
+      ],
+      "tema": "crema",
+      "ancho": 3
     }
   ]
 }
