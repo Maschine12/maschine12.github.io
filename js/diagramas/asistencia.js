@@ -1,12 +1,11 @@
 import { linea, marca } from './iconos.js';
 
 export default {
-  nombre: 'Asistencia multisede', icono: 'fingerprint',
+  nombre: 'Asistencia multisede', icono: 'fingerprint', tono: 'naranja',
   intro: 'SISCORE: relojes biométricos y teletrabajo en un solo sistema. Es la base de mi tesis.',
-  tamano: [1080, 440],
   zonas: [
-    ['dc', 20, 22, 230, 396, 'Sedes y campo', ''],
-    ['k8s', 300, 22, 480, 396, 'Servidor de asistencia', ''],
+    ['dc', 20, -34, 230, 452, 'Sedes y campo', ''],
+    ['k8s', 300, -34, 480, 452, 'Servidor de asistencia', ''],
   ],
   nodos: {
     reloj: [135, 140, linea('reloj'), 'Reloj ZKTeco', 'huella o rostro', 'Guarda cada marcación en su memoria. Si la sede se queda sin internet, sigue registrando.'],

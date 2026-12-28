@@ -1,10 +1,9 @@
 import { linea, marca } from './iconos.js';
 
 export default {
-  nombre: 'Acceso único', icono: 'key-round',
+  nombre: 'Acceso único', icono: 'key-round', tono: 'verde',
   intro: 'Un inicio de sesión para todos los sistemas, con avisos en tiempo real entre ellos.',
-  tamano: [1080, 420],
-  zonas: [['k8s', 170, 22, 640, 376, 'Plataforma institucional', '']],
+  zonas: [['k8s', 170, -50, 640, 448, 'Plataforma institucional', '']],
   nodos: {
     persona: [70, 210, linea('usuarios'), 'Trabajador', 'una cuenta', 'Entra una vez y abre los sistemas que le corresponden.'],
     portal: [250, 210, marca('astro'), 'Intranet', 'portal', 'Reúne los sistemas y envía a la persona a identificarse.'],

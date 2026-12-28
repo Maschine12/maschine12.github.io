@@ -1,18 +1,13 @@
 [
   {
-    "id": "cluster",
-    "icono": "server-off",
-    "nombre": "Clúster"
+    "id": "fuga",
+    "icono": "memory-stick",
+    "nombre": "Fuga de memoria"
   },
   {
     "id": "migracion",
     "icono": "truck",
     "nombre": "Migración"
-  },
-  {
-    "id": "fuga",
-    "icono": "memory-stick",
-    "nombre": "Fuga de memoria"
   },
   {
     "id": "marcaciones",
@@ -23,5 +18,10 @@
     "id": "resolucion",
     "icono": "stamp",
     "nombre": "Resoluciones"
+  },
+  {
+    "id": "cluster",
+    "icono": "square-terminal",
+    "nombre": "Terminal"
   }
 ]

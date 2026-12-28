@@ -37,7 +37,7 @@ export function iniciarPanel() {
   }
   document.querySelectorAll('.pcard, .ccard').forEach(function (c) {
     c.querySelector('.more-btn').addEventListener('click', function () { open(c); });
-    if (c.matches('.pcard')) c.addEventListener('click', function (e) { if (!e.target.closest('a,button') && !String(getSelection())) open(c); });
+    c.addEventListener('click', function (e) { if (!e.target.closest('a,button') && !String(getSelection())) open(c); });
   });
   if (dw) {
     dw.querySelector('.dw-close').addEventListener('click', close);

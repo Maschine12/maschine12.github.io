@@ -37,7 +37,95 @@
           "texto": "goroutines (antes 16 267)"
         }
       ],
-      "figura": "leak"
+      "figura": "leak",
+      "tema": "naranja",
+      "ancho": 4,
+      "grafico": {
+        "tipo": "barras",
+        "filas": [
+          {
+            "nombre": "Pico de memoria",
+            "antes": "2,3 GB",
+            "despues": "243 MB",
+            "queda": 10.6
+          },
+          {
+            "nombre": "Goroutines",
+            "antes": "16 267",
+            "despues": "2 241",
+            "queda": 13.8
+          },
+          {
+            "nombre": "Heap promedio",
+            "antes": "236 MB",
+            "despues": "44 MB",
+            "queda": 18.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-marc",
+      "titulo": "Las marcaciones que \"desaparecían\"",
+      "icono": "fingerprint",
+      "cifra": {
+        "valor": 72,
+        "sufijo": "h",
+        "unidad": "ventana de recuperación"
+      },
+      "resumen": "Una sede sin internet perdía marcaciones. Ahora las recupera solas.",
+      "logos": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "simulacion": "marcaciones",
+      "problema": "Cuando una sede perdía internet, el reloj guardaba las marcaciones pero algunas <b>nunca llegaban</b>. RR. HH. corregía faltas a mano.",
+      "solucion": [
+        "<b>Watermark por terminal</b>: un equipo sin red no arrastra a los demás.",
+        "<b>Solape de 72 h</b> e inserción idempotente.",
+        "Al reconectar, el servidor pide el historial (<code>DATA QUERY ATTLOG</code>)."
+      ],
+      "resultado": "Dejamos de perder marcaciones por cortes de red y RR. HH. dejó de corregir faltas manualmente.",
+      "figura": "marc",
+      "tema": "crema",
+      "ancho": 2,
+      "grafico": {
+        "tipo": "horas",
+        "total": 72,
+        "corte": [
+          26,
+          47
+        ]
+      }
+    },
+    {
+      "id": "c-res",
+      "titulo": "Una resolución numerada sin firmas",
+      "icono": "stamp",
+      "cifra": {
+        "valor": 3,
+        "sufijo": "",
+        "unidad": "invariantes en backend"
+      },
+      "resumen": "Construí el módulo de Resoluciones y blindé su flujo legal.",
+      "logos": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "simulacion": "resolucion",
+      "problema": "Una resolución devuelta a borrador fue \"revivida\" por un recálculo de estado y se <b>numeró sin firmas ni V°B°</b>. Además, cada \"Notificar\" (o un doble clic) duplicaba hojas de notificación.",
+      "solucion": [
+        "Máquina de estados estricta: el recálculo no toca estados finales.",
+        "Numerar exige todos los V°B° del documento y anexos.",
+        "Una sola hoja de notificación; bloqueo antes de buscarla."
+      ],
+      "resultado": "Lección: en documentos con valor legal, las reglas van en el backend como <b>invariantes</b>, no en la interfaz.",
+      "figura": "res",
+      "tema": "negro",
+      "ancho": 2,
+      "grafico": {
+        "tipo": "sello"
+      }
     },
     {
       "id": "c-migracion",
@@ -75,55 +163,14 @@
           "valor": "2–8 min",
           "texto": "de corte por entidad, en general"
         }
-      ]
-    },
-    {
-      "id": "c-marc",
-      "titulo": "Las marcaciones que \"desaparecían\"",
-      "icono": "fingerprint",
-      "cifra": {
-        "valor": 72,
-        "sufijo": "h",
-        "unidad": "ventana de recuperación"
-      },
-      "resumen": "Una sede sin internet perdía marcaciones. Ahora las recupera solas.",
-      "logos": [
-        "Go",
-        "PostgreSQL"
       ],
-      "simulacion": "marcaciones",
-      "problema": "Cuando una sede perdía internet, el reloj guardaba las marcaciones pero algunas <b>nunca llegaban</b>. RR. HH. corregía faltas a mano.",
-      "solucion": [
-        "<b>Watermark por terminal</b>: un equipo sin red no arrastra a los demás.",
-        "<b>Solape de 72 h</b> e inserción idempotente.",
-        "Al reconectar, el servidor pide el historial (<code>DATA QUERY ATTLOG</code>)."
-      ],
-      "resultado": "Dejamos de perder marcaciones por cortes de red y RR. HH. dejó de corregir faltas manualmente.",
-      "figura": "marc"
-    },
-    {
-      "id": "c-res",
-      "titulo": "Una resolución numerada sin firmas",
-      "icono": "stamp",
-      "cifra": {
-        "valor": 3,
-        "sufijo": "",
-        "unidad": "invariantes en backend"
-      },
-      "resumen": "Construí el módulo de Resoluciones y blindé su flujo legal.",
-      "logos": [
-        "Go",
-        "PostgreSQL"
-      ],
-      "simulacion": "resolucion",
-      "problema": "Una resolución devuelta a borrador fue \"revivida\" por un recálculo de estado y se <b>numeró sin firmas ni V°B°</b>. Además, cada \"Notificar\" (o un doble clic) duplicaba hojas de notificación.",
-      "solucion": [
-        "Máquina de estados estricta: el recálculo no toca estados finales.",
-        "Numerar exige todos los V°B° del documento y anexos.",
-        "Una sola hoja de notificación; bloqueo antes de buscarla."
-      ],
-      "resultado": "Lección: en documentos con valor legal, las reglas van en el backend como <b>invariantes</b>, no en la interfaz.",
-      "figura": "res"
+      "tema": "azul",
+      "ancho": 4,
+      "grafico": {
+        "tipo": "entidades",
+        "total": 9,
+        "texto": "2 a 8 min de corte cada una"
+      }
     }
   ],
   "breves": [

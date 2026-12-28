@@ -19,7 +19,7 @@ export function iniciar() {
     if (!DIAGRAMAS[id]) return;
     if (!hechos[id]) {
       const caja = h('div', { id: 'dg-' + id, role: 'tabpanel', 'aria-labelledby': 'dt-' + id });
-      cuerpo.append(caja); hechos[id] = { caja, ...crearDiagrama(caja, DIAGRAMAS[id]) };
+      cuerpo.append(caja); hechos[id] = { caja, ...crearDiagrama(caja, DIAGRAMAS[id], id) };
     }
     Object.entries(hechos).forEach(([k, x]) => { x.caja.hidden = k !== id; if (k !== id) x.parar(); });
     tabs.forEach(t => { const on = t.id === 'dt-' + id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && foco) t.focus(); });

@@ -5,7 +5,7 @@ import { h } from './util.js';
 
 /* Cada simulación es un archivo aparte y se descarga solo cuando se abre. */
 const INFO = {
-  cluster: ['Apaga un servidor', 'Tres servidores Proxmox con Kubernetes. Apaga uno y los servicios se mudan solos. Aquí va acelerado: en un corte real toma unos minutos.', 'p-cluster'],
+  cluster: ['El clúster desde la terminal', 'Apaga servidores y lee lo que vería quien administra Kubernetes. Aquí va acelerado: en un corte real toma unos minutos.', 'p-cluster'],
   migracion: ['Muda un sistema con un corte de minutos', 'Así pasaron 9 entidades al clúster, copiando en vivo y pausando solo al final: de 2 a 8 minutos.', 'c-migracion'],
   fuga: ['Llena la memoria y arréglala', 'El error que llevó un servidor Go a 2,3 GB. La curva es una simulación; en producción el promedio bajó de 236 a 44 MB.', 'c-leak'],
   marcaciones: ['Corta el internet de una sede', 'El reloj guarda las marcaciones y el servidor las recupera sin duplicarlas.', 'c-marc'],
@@ -24,6 +24,7 @@ export function iniciar() {
     actual = id;
     tabs.forEach(t => { const on = t.dataset.sim === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) { lienzo.setAttribute('aria-labelledby', t.id); if (foco) t.focus(); } });
     [tit.textContent, txt.textContent] = INFO[id]; caso.href = '#' + INFO[id][2];
+    sec.querySelector('.simbox').dataset.tono = id;
     const tec = TECNICO[id];
     logos.replaceChildren(...tec.logos.map(([s, n]) => h('span.lg', { 'data-tip': n }, logo(s, n))));
     if (!hechas[id]) {
@@ -50,5 +51,5 @@ export function iniciar() {
     document.dispatchEvent(new Event('cerrar-panel'));
     abrir(b.dataset.probar); sec.scrollIntoView();
   });
-  new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; if (enPantalla && !actual) abrir('cluster'); }, { rootMargin: '200px' }).observe(sec);
+  new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; if (enPantalla && !actual) abrir('fuga'); }, { rootMargin: '200px' }).observe(sec);
 }

@@ -55,8 +55,10 @@ export const arquitectura = () => seccion('arquitectura', 'Arquitectura', `<div 
 
 export const simulaciones = lista => seccion('simulaciones', 'Pruébalo tú', `<div class="simbox">
     <div class="simtabs" role="tablist" aria-label="Simulaciones">${lista.map(s => `<button type="button" role="tab" id="st-${s.id}" data-sim="${s.id}" aria-selected="false" aria-controls="sim-lienzo">${icono(s.icono)}${s.nombre}</button>`).join('')}</div>
-    <div class="simcab"><div><h3 class="sim-t">Apaga un servidor</h3><p class="sim-d">Problemas reales que resolví, convertidos en simulaciones que puedes manejar.</p><div class="logos sim-logos"></div></div><a class="sim-caso" href="#p-cluster">Ver el caso real</a></div>
-    <div id="sim-lienzo" class="sim-lienzo" role="tabpanel"></div>
+    <div class="simcuerpo">
+      <div class="simcab"><h3 class="sim-t">Llena la memoria y arréglala</h3><p class="sim-d">Problemas reales que resolví, convertidos en simulaciones que puedes manejar.</p><div class="logos sim-logos"></div><a class="sim-caso" href="#c-leak">Ver el caso real</a></div>
+      <div id="sim-lienzo" class="sim-lienzo" role="tabpanel"></div>
+    </div>
   </div>`);
 
 export const casos = d => seccion('casos', 'Casos reales', `<div class="cgrid">

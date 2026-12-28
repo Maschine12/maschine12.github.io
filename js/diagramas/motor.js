@@ -1,80 +1,88 @@
 /* Motor de diagramas: dibuja cualquier archivo de datos con zonas, nodos, líneas y flujos */
 import { h, boton, quieto } from '../simulaciones/util.js';
-import { urlLogo } from '../marca.js';
+import { bloque } from '../codigo.js';
+import { P, s, acostado, bloque3d, encuadrar, proyectar } from './iso.js';
+import { TECNICO } from './tecnico.js';
 
-const NS = 'http://www.w3.org/2000/svg';
 let serie = 0;
-function s(tag, attrs = {}, ...hijos) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  e.append(...hijos);
-  return e;
-}
+const Z = 16, LADO = 32;
 const texto = (clase, x, y, t) => s('text', { class: clase, x, y }, t);
+const imagen = (ic, x, y, lado) => ic.trazo
+  ? s('path', { class: 'per', transform: `translate(${x - lado / 2} ${y - lado / 2}) scale(${lado / 24})`, d: ic.trazo })
+  : s('image', { href: ic.url || `https://cdn.simpleicons.org/${ic.slug}`, x: x - lado / 2, y: y - lado / 2, width: lado, height: lado });
 
-function dibujarIcono(ic, x, y, lado = ic.lado || 42) {
-  if (ic.trazo) return s('path', { class: 'per', transform: `translate(${x - 24} ${y - 24}) scale(2)`, d: ic.trazo });
-  const i = s('image', { href: ic.url || urlLogo(ic.slug), x: x - lado / 2, y: y - lado / 2, width: lado, height: lado });
-  if (ic.slug) i.dataset.slug = ic.slug;
-  return i;
-}
 function dibujarZona([clase, x, y, ancho, alto, titulo, menor, icono]) {
-  const tx = x + (icono ? 46 : 16);
-  return [s('rect', { class: 'z ' + clase, x, y, width: ancho, height: alto, rx: 14 }),
-    icono && dibujarIcono(icono, x + 26, y + 24, 26), titulo && texto('zt', tx, y + 29, titulo),
-    menor && texto('zs', tx, y + (titulo ? 52 : 22), menor)].filter(Boolean);
+  const base = clase === 'dc' || clase === 'aws', z = { dc: 0, aws: 0, k8s: 7, san: 7, ns: 12 }[clase] ?? 0, tx = icono ? 44 : 14;
+  return s('g', {}, bloque3d('z ' + clase, x, y, ancho, alto, z, base ? 26 : 7),
+    acostado(x, y, z, icono && imagen(icono, 26, 24, 26), titulo && texto('zt', tx, 31, titulo), menor && texto('zs', 14, titulo ? 56 : 24, menor)));
 }
 
-export function crearDiagrama(raiz, d) {
-  const nodos = {}, lineas = {}, [ancho, alto] = d.tamano, punta = `punta-${++serie}`;
+export function crearDiagrama(raiz, d, id) {
+  const nodos = {}, lineas = {}, punta = `punta-${++serie}`, vista = encuadrar(d), tec = TECNICO[id] || {};
   let flujo = null, paso = 0, reloj = null;
-  const svg = s('svg', { viewBox: `0 0 ${ancho} ${alto}`, role: 'group', 'aria-label': d.nombre },
-    s('defs', {}, s('marker', { id: punta, class: 'punta', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L8 4L0 8z' }))),
-    ...d.zonas.flatMap(dibujarZona));
+  const svg = s('svg', { viewBox: vista.join(' '), role: 'group', 'aria-label': d.nombre },
+    s('defs', {}, s('marker', { id: punta, class: 'punta', viewBox: '0 0 8 8', refX: 6, refY: 4, markerWidth: 6, markerHeight: 6, orient: 'auto' }, s('path', { d: 'M0 0L8 4L0 8z' }))),
+    ...d.zonas.map(dibujarZona));
 
-  for (const [id, trazo] of Object.entries(d.lineas)) {
-    lineas[id] = s('g', { class: 'ln' }, s('path', { d: trazo, 'marker-end': `url(#${punta})` }));
-    svg.append(lineas[id]);
+  for (const [k, trazo] of Object.entries(d.lineas)) {
+    const { d: ruta, largo } = proyectar(trazo, Z), dato = s('circle', { class: 'dato', r: 4 });
+    if (!quieto) dato.append(s('animateMotion', { dur: Math.max(1.1, largo / 130).toFixed(2) + 's', begin: (-Math.random() * 3).toFixed(2) + 's', repeatCount: 'indefinite', path: ruta }));
+    lineas[k] = s('g', { class: 'ln' }, s('path', { class: 'sombra', d: ruta }), s('path', { class: 'via', d: ruta, 'marker-end': `url(#${punta})` }), quieto ? null : dato);
+    svg.append(lineas[k]);
   }
-  for (const [id, [x, y, icono, nombre, detalle, info]] of Object.entries(d.nodos)) {
-    const conTexto = detalle !== null;
+  // primero lo que está más atrás
+  for (const [k, [x, y, icono, nombre, detalle, info]] of Object.entries(d.nodos).sort((a, b) => P(...a[1])[1] - P(...b[1])[1])) {
+    const [cx, cy] = P(x, y, Z), propio = icono.url;
     const g = s('g', { class: 'nd', tabindex: 0, role: 'button', 'aria-label': `${nombre}. ${info}` },
-      s('rect', { class: 'hit', x: x - 46, y: y - 34, width: 92, height: conTexto ? 106 : 68, rx: 12 }), dibujarIcono(icono, x, y));
-    if (conTexto) g.append(texto('nt', x, y + 46, nombre), texto('ns-t', x, y + 62, detalle));
-    const elegir = () => { soltar(); marcar([], [id]); explicar(nombre, info); };
+      bloque3d('base', x - LADO, y - LADO, LADO * 2, LADO * 2, Z + 6, 10),
+      s('g', { class: 'pieza' }, propio ? null : s('rect', { class: 'canto', x: cx - 24, y: cy - 58, width: 52, height: 52, rx: 13 }),
+        propio ? null : s('rect', { class: 'ficha', x: cx - 26, y: cy - 60, width: 52, height: 52, rx: 13 }), imagen(icono, cx, cy - 34, propio ? 60 : 32)));
+    if (detalle !== null) g.append(texto('nt', cx, cy + 44, nombre), texto('ns-t', cx, cy + 60, detalle));
+    const elegir = () => { soltar(); marcar([], [k], k); explicar(k); };
     g.addEventListener('click', elegir);
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } });
-    nodos[id] = g; svg.append(g);
+    nodos[k] = g; svg.append(g);
   }
 
-  const tit = h('b'), desc = h('span'), lienzo = h('div.lienzo', { tabIndex: 0, role: 'region', 'aria-label': 'Diagrama, se puede desplazar' }, svg);
-  const explicar = (t, x) => { tit.textContent = t + '. '; desc.textContent = x; };
+  const num = h('span.dg-num'), tit = h('h4'), desc = h('p'), codigo = h('div.dg-cod'), pasosUI = h('ol.dg-pasos');
+  const lienzo = h('div.lienzo', { tabIndex: 0, role: 'region', 'aria-label': 'Diagrama, se puede desplazar' }, svg);
+  function explicar(k, n = '') {
+    const [, , , nombre, , info] = d.nodos[k];
+    num.textContent = n; tit.textContent = nombre; desc.textContent = info;
+    codigo.replaceChildren(...(tec[k] ? [bloque('Ejemplo simplificado', tec[k])] : []));
+  }
   function marcar(ls, ns, actual) {
     svg.classList.add('foco');
     Object.entries(lineas).forEach(([k, e]) => e.classList.toggle('on', ls.includes(k)));
     Object.entries(nodos).forEach(([k, e]) => { e.classList.toggle('on', ns.includes(k)); e.classList.toggle('act', k === actual); });
   }
   function parar() { clearInterval(reloj); reloj = null; }
-  function soltar() { parar(); flujo = null; botones.forEach(b => b.setAttribute('aria-pressed', false)); }
+  function soltar() { parar(); flujo = null; pasosUI.replaceChildren(); botones.forEach(b => b.setAttribute('aria-pressed', false)); }
   function ver(n) {
     paso = n;
-    const pasos = d.flujos[flujo][2], id = pasos[n][1], [x, , , nombre, , info] = d.nodos[id], hechos = pasos.slice(0, n + 1);
-    marcar(hechos.map(p => p[0]).filter(Boolean), hechos.map(p => p[1]), id);
-    explicar(`${n + 1} de ${pasos.length}: ${nombre}`, info);
-    lienzo.scrollTo({ left: x / ancho * svg.getBoundingClientRect().width - lienzo.clientWidth / 2, behavior: quieto ? 'auto' : 'smooth' });
+    const pasos = d.flujos[flujo][2], k = pasos[n][1], hechos = pasos.slice(0, n + 1);
+    marcar(hechos.map(p => p[0]).filter(Boolean), hechos.map(p => p[1]), k);
+    explicar(k, `Paso ${n + 1} de ${pasos.length}`);
+    [...pasosUI.children].forEach((li, i) => { li.className = i < n ? 'hecho' : i === n ? 'ahora' : ''; li.firstChild.setAttribute('aria-current', i === n ? 'step' : 'false'); });
+    const ancho = svg.getBoundingClientRect().width;
+    lienzo.scrollTo({ left: (P(...d.nodos[k])[0] - vista[0]) / vista[2] * ancho - lienzo.clientWidth / 2, behavior: quieto ? 'auto' : 'smooth' });
     if (n === pasos.length - 1) parar();
   }
-  function correr(id) {
-    parar(); flujo = id;
-    botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.flujo === id));
+  function correr(f) {
+    parar(); flujo = f;
+    botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.flujo === f));
+    pasosUI.replaceChildren(...d.flujos[f][2].map(([, k], i) => h('li', {}, h('button', { type: 'button', onclick: () => { parar(); ver(i); } }, h('b', {}, String(i + 1)), h('span', {}, d.nodos[k][3])))));
     ver(0);
-    if (!quieto) reloj = setInterval(() => ver(paso + 1), 2600);
+    if (!quieto) reloj = setInterval(() => ver(paso + 1), 3000);
   }
-  const botones = Object.entries(d.flujos).map(([id, [t]]) => { const b = boton(t, () => correr(id), '.sec'); b.dataset.flujo = id; b.setAttribute('aria-pressed', false); return b; });
-  const mover = v => { if (!flujo) return correr(Object.keys(d.flujos)[0]); parar(); const n = d.flujos[flujo][2].length; ver((paso + v + n) % n); };
+  const botones = Object.entries(d.flujos).map(([f, [t]]) => { const b = boton(t, () => correr(f), '.sec'); b.dataset.flujo = f; b.setAttribute('aria-pressed', false); return b; });
 
-  raiz.append(h('p.intro', {}, d.intro), h('div.sact.flujos', { role: 'group', 'aria-label': 'Flujos' }, botones), lienzo,
-    h('p.sest', { role: 'status' }, tit, desc), h('div.sact', {}, boton('Paso anterior', () => mover(-1), '.sec'), boton('Paso siguiente', () => mover(1), '.sec')));
-  explicar('Elige un flujo', 'También puedes tocar cualquier componente para saber qué hace.');
+  raiz.classList.add('dg', 'tono-' + (d.tono || 'azul'));
+  raiz.append(h('div.dg-cab', {}, h('div', {}, h('h3', {}, d.nombre), h('p.intro', {}, d.intro)), h('div.flujos', { role: 'group', 'aria-label': 'Flujos' }, botones)),
+    lienzo, h('div.dg-pie', {}, pasosUI, h('div.dg-info', { role: 'status' }, h('div', {}, num, tit, desc), codigo)));
+
+  const primero = Object.keys(d.flujos)[0];
+  tit.textContent = 'Elige un flujo'; desc.textContent = 'También puedes tocar cualquier pieza para saber qué hace.';
+  if (!quieto) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); if (!flujo && !svg.classList.contains('foco')) correr(primero); } }, { threshold: .45 }).observe(lienzo);
   return { parar };
 }

@@ -3,14 +3,13 @@ import { KUBERNETES, aws, k8s, linea, marca } from './iconos.js';
 export default {
   nombre: 'Clúster Kubernetes', icono: 'boxes',
   intro: 'La plataforma que monté en producción, en versión simplificada.',
-  tamano: [1080, 590],
   /* clase, x, y, ancho, alto, título, texto menor, icono */
   zonas: [
-    ['dc', 150, 22, 650, 552, 'Centro de datos: 3 servidores Proxmox', '', marca('proxmox')],
-    ['k8s', 168, 72, 614, 392, 'Clúster k3s: 3 nodos de control y 3 workers', '', KUBERNETES],
-    ['ns', 306, 122, 460, 160, '', 'namespace: aplicación'],
+    ['dc', 150, -84, 650, 658, 'Centro de datos: 3 servidores Proxmox', '', marca('proxmox')],
+    ['k8s', 168, -36, 614, 500, 'Clúster k3s: 3 nodos de control y 3 workers', '', KUBERNETES],
+    ['ns', 306, 42, 460, 240, '', 'namespace: aplicación'],
     ['san', 168, 480, 614, 78, 'SAN: volúmenes y respaldos', 'red de 25 Gb'],
-    ['aws', 852, 72, 206, 250, 'Nube de AWS', '', aws('architecture-group/AWSCloudlogo')],
+    ['aws', 852, -10, 206, 332, 'Nube de AWS', '', aws('architecture-group/AWSCloudlogo')],
   ],
   /* x, y, icono, nombre, detalle (null: sin texto debajo), explicación */
   nodos: {

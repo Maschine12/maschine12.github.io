@@ -1,0 +1,38 @@
+/* Ejemplos cortos por componente. Son simplificados: sin nombres, direcciones ni datos reales */
+export const TECNICO = {
+  cluster: {
+    usuarios: '# la IP virtual responde aunque caiga un nodo\ncurl -I https://app.ejemplo.pe\nHTTP/2 200',
+    ing: 'kind: Ingress\nspec:\n  tls:\n    - secretName: app-tls\n  rules:\n    - host: app.ejemplo.pe',
+    svc: 'kind: Service\nspec:\n  selector: { app: api }\n  ports:\n    - port: 80\n      targetPort: 3000',
+    pod: 'readinessProbe:\n  httpGet: { path: /health, port: 3000 }\nresources:\n  limits: { memory: 512Mi }',
+    sts: 'kind: Cluster   # CloudNativePG\nspec:\n  instances: 3\n  storage: { size: 20Gi }',
+    pv: 'kubectl get pv\nSTATUS   CLAIM\nBound    app/db-1\nBound    app/db-2',
+    git: 'git commit -m "sube la API a 3 réplicas"\ngit push origin main',
+    argo: 'kind: Application\nspec:\n  syncPolicy:\n    automated:\n      prune: true\n      selfHeal: true',
+    prom: '# alerta si las goroutines no dejan de crecer\nderiv(go_goroutines[30m]) > 0',
+    graf: '# memoria en uso por pod\nsum by (pod) (go_memstats_heap_inuse_bytes)',
+    cron: 'kind: CronJob\nspec:\n  schedule: "0 */4 * * *"\n  concurrencyPolicy: Forbid',
+    s3: '# se cifra antes de salir del edificio\npg_dump app | zstd | cifrar | aws s3 cp - s3://respaldos/app.zst',
+    tel: 'trap \'avisar "Falló el respaldo"\' ERR',
+  },
+  asistencia: {
+    reloj: 'GET /iclock/getrequest?SN=RELOJ-01\n# el reloj pregunta si hay órdenes para él',
+    app: 'final foto = await camara.takePicture();\nfinal gps = await Geolocator.getCurrentPosition();',
+    adms: 'app.Post("/iclock/cdata", recibirMarcaciones)\napp.Get("/iclock/getrequest", entregarOrdenes)',
+    sinc: '// vuelve a pedir 72 h por si algo se perdió\ndesde := ultimaLectura.Add(-72 * time.Hour)',
+    pg: 'INSERT INTO marcaciones (reloj, persona, hora)\nVALUES ($1, $2, $3)\nON CONFLICT DO NOTHING;',
+    api: 'if !dentroDeZona(gps) {\n    return fiber.ErrForbidden\n}',
+    sso: '# la app recibe un token firmado, nunca la contraseña\nscope: openid profile',
+    web: 'const { data } = useQuery({\n  queryKey: ["asistencia", sede, mes],\n  queryFn: cargarAsistencia,\n});',
+    rrhh: 'SELECT sede, count(*) AS tardanzas\nFROM asistencia\nWHERE tarde\nGROUP BY sede;',
+  },
+  acceso: {
+    persona: '# una sola cuenta para todos los sistemas',
+    portal: 'const url = await crearInicioDeSesion({\n  codeChallengeMethod: "S256",\n});',
+    zitadel: '{ "sub": "persona-1", "aud": "sistemas",\n  "roles": ["consulta"] }',
+    sistemas: '// verifica la firma y luego el permiso\ntoken, err := verificar(ctx, jwt)\nif !token.Puede("editar") { return fiber.ErrForbidden }',
+    kafka: 'sasl.mechanism: SCRAM-SHA-512\n# cada servicio solo lee sus propios temas',
+    sse: 'c.Set("Content-Type", "text/event-stream")\nfmt.Fprintf(w, "event: sesion\\n")',
+    navegador: 'const avisos = new EventSource("/eventos");\navisos.addEventListener("sesion", actualizar);',
+  },
+};
