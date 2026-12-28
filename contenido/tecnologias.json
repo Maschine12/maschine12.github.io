@@ -26,6 +26,7 @@
   "JWT": "jsonwebtokens",
   "k3s": "k3s",
   "Kafka": "apachekafka",
+  "kubectl": "kubernetes",
   "Kubernetes": "kubernetes",
   "Laravel": "laravel",
   "Linux": "linux",

@@ -1,5 +1,6 @@
 /* Cada sección recibe su contenido y devuelve HTML */
-import { botones, etiquetas, icono, logo, seccion } from './basicos.mjs';
+import { botones, icono, logo, seccion } from './basicos.mjs';
+import { tabla } from './tabla.mjs';
 import { tarjetaCaso, tarjetaProyecto } from './tarjetas.mjs';
 
 const MENU = [['proyectos', 'Proyectos'], ['arquitectura', 'Arquitectura'], ['simulaciones', 'Pruébalo'], ['casos', 'Casos'], ['stack', 'Stack'], ['contacto', 'Contacto']];
@@ -67,9 +68,7 @@ export const casos = d => seccion('casos', 'Casos reales', `<div class="cgrid">
   <div class="mini-cases">${d.breves.map(b => `<div class="reveal"><h4>${icono(b.icono)}${b.titulo}</h4><p>${b.texto}</p></div>`).join('')}</div>
   <p class="note">${d.nota}</p>`);
 
-export const stack = grupos => seccion('stack', 'Stack', `<div class="stack">
-    ${grupos.map(g => `<div><h4>${icono(g.icono)}${g.titulo}</h4>${etiquetas(g.tecnologias)}</div>`).join('\n    ')}
-  </div>`);
+export const stack = grupos => seccion('stack', 'Stack', tabla(grupos));
 
 export const contacto = c => seccion('contacto', '¿Hablamos?', `<p>${c.texto}</p>\n  ${botones(c.botones)}`, 'contact');
 
