@@ -82,23 +82,12 @@ body.lock{overflow:hidden}
 .dw-close{position:sticky;top:14px;margin:14px 14px 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;z-index:2;float:right}
 .dw-close:hover{border-color:var(--orange);color:var(--orange)}
 .dw-body{padding:20px 28px 40px;clear:both}
-.dw-cover{position:relative;height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(circle at 30% 20%,#262626,#141414);margin:-8px 0 22px}
-.dw-cover>svg{width:100%;height:100%}
-.dw-cover .phone{width:120px}
 .dw-body h3{display:flex;align-items:center;gap:10px;font:700 26px var(--f-head);margin:0 0 14px}
 .dw-body p,.dw-body li{color:var(--muted)}
 .dw-body b{color:var(--text)}
 .dw-body .tech{margin:18px 0}
 .dw-body .cfig{margin:22px 0 0}
 .dw-body .cfig img{width:100%;border-radius:10px;border:1px solid var(--border)}
-.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:16px}
-.tabs button{flex:1;font:600 13px var(--f-mono);border:0;background:transparent;color:var(--muted);padding:9px;border-radius:8px;cursor:pointer;transition:all .2s}
-.tabs button.on{background:#F25623;color:#171717}
-.tp{display:none;animation:fade .3s}
-.tp.on{display:block}
-.ticks{list-style:none;padding:0;margin:0}
-.ticks li{position:relative;padding-left:30px;margin:10px 0}
-.ticks li::before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:6px;background:rgba(242,86,35,.15);color:#F25623;display:grid;place-items:center;font:700 12px var(--f-mono)}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .kpis div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
 .kpis strong{display:block;font:700 24px var(--f-head);color:#F25623}
@@ -112,8 +101,6 @@ body.lock{overflow:hidden}
 
 @media (max-width:640px){
   .kpis{grid-template-columns:1fr}
-  .dw-body{padding:16px 18px 32px}
-  .dw-cover{height:220px}
   .cover{height:190px}
   .pgrid,.cgrid{grid-template-columns:1fr}
 }

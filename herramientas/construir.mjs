@@ -23,7 +23,7 @@ if (errores.length) { console.error(errores.join('\n')); process.exit(1); }
 
 const TRES = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const version = r => `${r}?v=${createHash('sha256').update(leerTexto(r)).digest('hex').slice(0, 8)}`;
-const estilos = ['base', 'portada', 'componentes', 'proyectos', 'simulaciones', 'arquitecturas', 'codigo', 'infraestructura', 'sala', 'casos', 'pruebalo'].map(n => `<link rel="stylesheet" href="${version(`css/${n}.css`)}">`);
+const estilos = ['base', 'portada', 'componentes', 'proyectos', 'simulaciones', 'arquitecturas', 'codigo', 'infraestructura', 'sala', 'casos', 'pruebalo', 'tabla', 'panel'].map(n => `<link rel="stylesheet" href="${version(`css/${n}.css`)}">`);
 const mapa = JSON.stringify({ imports: { three: TRES + 'build/three.module.min.js', 'three/addons/': TRES + 'examples/jsm/', ...Object.fromEntries(modulos.map(m => ['./' + m, './' + version(m)])) } });
 
 const html = `<!doctype html>

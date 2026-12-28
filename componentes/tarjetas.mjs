@@ -26,9 +26,9 @@ const GRAFICOS = {
 };
 
 export function tarjetaCaso(c) {
-  const paneles = [`<p>${c.problema}</p>`, `<ul class="ticks">${c.solucion.map(t => `<li>${t}</li>`).join('')}</ul>`,
-    Array.isArray(c.resultado) ? kpis(c.resultado) : `<p>${c.resultado}</p>`];
-  const uno = i => (i ? '' : ' on');
+  const hitos = [['malo', 'circle-alert', 'El problema', `<p>${c.problema}</p>`],
+    ['', 'wrench', 'Lo que hice', `<ol>${c.solucion.map(t => `<li><span>${t}</span></li>`).join('')}</ol>`],
+    ['bueno', 'circle-check', 'El resultado', Array.isArray(c.resultado) ? kpis(c.resultado) : `<p>${c.resultado}</p>`]];
   return `<article class="ccard reveal t-${c.tema} a${c.ancho}" id="${c.id}">
       <div class="chead">${caja(c.icono)}<span class="metric"><span data-count="${c.cifra.valor}">0</span>${c.cifra.sufijo ? ' ' + c.cifra.sufijo : ''}</span><span class="unit">${c.cifra.unidad}</span></div>
       <h3>${c.titulo}</h3>
@@ -36,8 +36,8 @@ export function tarjetaCaso(c) {
       <div class="grafico" aria-hidden="true">${GRAFICOS[c.grafico.tipo](c.grafico)}</div>
       <div class="cpie">${filaLogos(c.logos)}${verMas('Ver caso')}</div>
       <div class="more" hidden>${accesos(c)}
-        <div class="tabs" role="tablist">${['Problema', 'Solución', 'Resultado'].map((t, i) => `<button${i ? '' : ' class="on"'} data-t="${i}">${t}</button>`).join('')}</div>
-        <div class="tpanes">${paneles.map((h, i) => `<div class="tp${uno(i)}">${h}</div>`).join('')}</div>
+        ${hitos.map(([k, i, t, x], n) => `<section class="hito ${k}" style="--n:${n}"><span class="hi">${icono(i)}</span><h4>${t}</h4>${x}</section>`).join('')}
+        ${c.mini ? `<div class="mini" data-mini="${c.mini}"></div>` : ''}
         ${c.figura ? `<figure class="cfig">${leerTexto(`contenido/figuras/${c.figura}.html`)}</figure>` : ''}
       </div>
     </article>`;

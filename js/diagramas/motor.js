@@ -17,17 +17,18 @@ function dibujarZona([clase, x, y, ancho, alto, titulo, menor, icono]) {
     acostado(x, y, z, icono && imagen(icono, 26, 24, 26), titulo && texto('zt', tx, 31, titulo), menor && texto('zs', 14, titulo ? 56 : 24, menor)));
 }
 
-export function crearDiagrama(raiz, d, id) {
-  const nodos = {}, lineas = {}, punta = `punta-${++serie}`, vista = encuadrar(d), tec = TECNICO[id] || {};
-  let flujo = null, paso = 0, reloj = null;
+/** Dibuja la maqueta, sin comportamiento */
+export function dibujar(d) {
+  const nodos = {}, lineas = {}, punta = `punta-${++serie}`, vista = encuadrar(d);
   const svg = s('svg', { viewBox: vista.join(' '), role: 'group', 'aria-label': d.nombre },
     s('defs', {}, s('marker', { id: punta, class: 'punta', viewBox: '0 0 8 8', refX: 6, refY: 4, markerWidth: 6, markerHeight: 6, orient: 'auto' }, s('path', { d: 'M0 0L8 4L0 8z' }))),
     ...d.zonas.map(dibujarZona));
 
-  for (const [k, trazo] of Object.entries(d.lineas)) {
+  for (const [k, l] of Object.entries(d.lineas)) {
+    const [trazo, clase] = [l].flat();
     const { d: ruta, largo } = proyectar(trazo, Z), dato = s('circle', { class: 'dato', r: 4 });
     if (!quieto) dato.append(s('animateMotion', { dur: Math.max(1.1, largo / 130).toFixed(2) + 's', begin: (-Math.random() * 3).toFixed(2) + 's', repeatCount: 'indefinite', path: ruta }));
-    lineas[k] = s('g', { class: 'ln' }, s('path', { class: 'sombra', d: ruta }), s('path', { class: 'via', d: ruta, 'marker-end': `url(#${punta})` }), quieto ? null : dato);
+    lineas[k] = s('g', { class: 'ln' + (clase ? ' ' + clase : '') }, s('path', { class: 'sombra', d: ruta }), s('path', { class: 'via', d: ruta, 'marker-end': `url(#${punta})` }), quieto ? null : dato);
     svg.append(lineas[k]);
   }
   // primero lo que está más atrás
@@ -38,10 +39,18 @@ export function crearDiagrama(raiz, d, id) {
       s('g', { class: 'pieza' }, propio ? null : s('rect', { class: 'canto', x: cx - 24, y: cy - 58, width: 52, height: 52, rx: 13 }),
         propio ? null : s('rect', { class: 'ficha', x: cx - 26, y: cy - 60, width: 52, height: 52, rx: 13 }), imagen(icono, cx, cy - 34, propio ? 60 : 32)));
     if (detalle !== null) g.append(texto('nt', cx, cy + 44, nombre), texto('ns-t', cx, cy + 60, detalle));
+    nodos[k] = g; svg.append(g);
+  }
+  return { svg, nodos, lineas, vista };
+}
+
+export function crearDiagrama(raiz, d, id) {
+  const { svg, nodos, lineas, vista } = dibujar(d), tec = TECNICO[id] || {};
+  let flujo = null, paso = 0, reloj = null;
+  for (const [k, g] of Object.entries(nodos)) {
     const elegir = () => { soltar(); marcar([], [k], k); explicar(k); };
     g.addEventListener('click', elegir);
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } });
-    nodos[k] = g; svg.append(g);
   }
 
   const num = h('span.dg-num'), tit = h('h4'), desc = h('p'), codigo = h('div.dg-cod'), pasosUI = h('ol.dg-pasos');

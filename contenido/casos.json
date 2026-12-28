@@ -86,7 +86,6 @@
         "Al reconectar, el servidor pide el historial (<code>DATA QUERY ATTLOG</code>)."
       ],
       "resultado": "Dejamos de perder marcaciones por cortes de red y RR. HH. dejó de corregir faltas manualmente.",
-      "figura": "marc",
       "tema": "crema",
       "ancho": 2,
       "grafico": {
@@ -96,7 +95,8 @@
           26,
           47
         ]
-      }
+      },
+      "mini": "marcaciones"
     },
     {
       "id": "c-res",
@@ -120,12 +120,12 @@
         "Una sola hoja de notificación; bloqueo antes de buscarla."
       ],
       "resultado": "Lección: en documentos con valor legal, las reglas van en el backend como <b>invariantes</b>, no en la interfaz.",
-      "figura": "res",
       "tema": "negro",
       "ancho": 2,
       "grafico": {
         "tipo": "sello"
-      }
+      },
+      "mini": "resolucion"
     },
     {
       "id": "c-migracion",
