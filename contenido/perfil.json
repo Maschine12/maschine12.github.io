@@ -51,20 +51,45 @@
     "GitHub Actions"
   ],
   "contacto": {
-    "texto": "Estoy <b>abierto a trabajar</b> en roles <b>Frontend, Backend, Full-Stack, Móvil o Platform/DevOps</b>, en empresa privada o pública, <b>en el Perú o en el extranjero</b>: presencial (con disponibilidad para reubicarme), híbrido o 100% remoto para equipos de cualquier país.",
-    "botones": [
+    "titulo": "¿Trabajamos juntos?",
+    "texto": "Disponible desde enero de 2027, en todo el Perú o en el extranjero. Presencial (puedo mudarme), híbrido o remoto.",
+    "correo": "richard.huaman.develop@gmail.com",
+    "whatsapp": "51900279980",
+    "telefono": "+51 900 279 980",
+    "puestos": [
+      "Backend",
+      "Full-Stack",
+      "DevOps / Infraestructura",
+      "Móvil",
+      "Soporte TI"
+    ],
+    "modalidades": [
+      "Remoto",
+      "Híbrido",
+      "Presencial"
+    ],
+    "enlaces": [
       {
-        "texto": "richard.huaman.develop@gmail.com",
-        "url": "mailto:richard.huaman.develop@gmail.com",
-        "principal": true
+        "icono": "file-text",
+        "texto": "CV en español",
+        "url": "assets/CV-Richard-Bruno-Huaman-Peralta-ES.pdf",
+        "descarga": true
       },
       {
-        "texto": "WhatsApp +51 900 279 980",
-        "url": "https://wa.me/51900279980?text=Hola%20Richard%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
+        "icono": "languages",
+        "texto": "CV en inglés",
+        "url": "assets/CV-Richard-Bruno-Huaman-Peralta-EN.pdf",
+        "descarga": true
       },
       {
+        "icono": "linkedin",
         "texto": "LinkedIn",
         "url": "https://www.linkedin.com/in/richard-bruno-dev"
+      },
+      {
+        "icono": "github",
+        "texto": "GitHub",
+        "url": "https://github.com/Maschine12"
       }
     ]
   },

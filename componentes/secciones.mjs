@@ -1,5 +1,5 @@
 /* Cada sección recibe su contenido y devuelve HTML */
-import { botones, icono, logo, seccion } from './basicos.mjs';
+import { botones, esc, icono, logo, seccion } from './basicos.mjs';
 import { tabla } from './tabla.mjs';
 import { tarjetaCaso, tarjetaProyecto } from './tarjetas.mjs';
 
@@ -70,7 +70,28 @@ export const casos = d => seccion('casos', 'Casos reales', `<div class="cgrid">
 
 export const stack = grupos => seccion('stack', 'Stack', tabla(grupos));
 
-export const contacto = c => seccion('contacto', '¿Hablamos?', `<p>${c.texto}</p>\n  ${botones(c.botones)}`, 'contact');
+const opciones = (nombre, rotulo, lista) => `<fieldset><legend>${rotulo}</legend>${lista.map((t, i) => `<label><input type="radio" name="${nombre}" value="${esc(t)}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset>`;
+
+export const contacto = c => `<section id="contacto" class="contacto" aria-labelledby="contacto-t">
+  <div class="ct-panel">
+    <div class="ct-texto">
+      <h2 id="contacto-t">${c.titulo}</h2>
+      <p>${c.texto}</p>
+      <form class="ct-form">${opciones('puesto', 'Busco a alguien para', c.puestos)}${opciones('modalidad', 'El trabajo es', c.modalidades)}</form>
+    </div>
+    <div class="ct-chat">
+      <p class="ct-rot">Tu mensaje queda así</p>
+      <p class="ct-burbuja" aria-live="polite">Hola, Richard. Vi tu portafolio y me gustaría conversar.</p>
+      <div class="ct-enviar">
+        <a class="ct-wa" href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener">${icono('message-circle')}WhatsApp</a>
+        <a class="ct-mail" href="mailto:${c.correo}">${icono('mail')}Correo</a>
+      </div>
+      <button type="button" class="ct-copiar" data-copiar="${c.correo}"><span>${c.correo}</span>${icono('copy')}<b role="status"></b></button>
+      <p class="ct-tel">${c.telefono}</p>
+    </div>
+  </div>
+  <div class="ct-enlaces">${c.enlaces.map(e => `<a href="${e.url}"${e.descarga ? ' download' : ' target="_blank" rel="noopener"'}>${icono(e.icono)}<span>${e.texto}</span>${icono(e.descarga ? 'download' : 'arrow-up-right')}</a>`).join('')}</div>
+</section>`;
 
 export const panel = `<div class="scrim" hidden></div>
 <aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="dw-title"><button class="dw-close" type="button" aria-label="Cerrar">${icono('x')}</button><div class="dw-body"></div></aside>`;
