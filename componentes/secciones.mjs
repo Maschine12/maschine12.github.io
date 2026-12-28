@@ -16,7 +16,7 @@ export const portada = p => `<header class="hero">
       <p class="frase">${p.frase}</p>
       ${botones(p.botones)}
     </div>
-    <figure class="photo"><img src="${p.foto.recorte}" alt="${p.foto.alt}" width="800" height="800" fetchpriority="high"></figure>
+    <figure class="photo"><img src="${p.foto.recorte}" alt="${p.foto.alt}" width="800" height="800" fetchpriority="high">${p.flotantes.map(f => `<span class="flota" style="left:${f.x}%;top:${f.y}%;--g:${f.giro}deg;--d:-${f.retraso}s"><img src="https://cdn.simpleicons.org/${f.logo}" alt="" width="40" height="40"></span>`).join('')}</figure>
     <div class="hero-lado">
       <div class="destacado">
         <p class="rot">${p.destacado.rotulo}</p>
@@ -32,6 +32,12 @@ export const portada = p => `<header class="hero">
     <p class="status"><span class="dot"></span>${p.estado}</p></div>
   </div>
 </header>`;
+
+export const sala = `<section id="sala" class="sala" aria-labelledby="sala-t">
+  <div class="sala-lienzo" aria-hidden="true"></div>
+  <div class="sala-texto"><h2 id="sala-t">Dentro del clúster</h2><p>Apaga un servidor y mira cómo sus servicios saltan a los otros. Así funciona el que monté en producción.</p></div>
+  <div class="sala-panel"><div class="sala-botones" role="group" aria-label="Servidores"></div><p class="sala-estado" role="status">Toca un servidor para apagarlo o encenderlo.</p></div>
+</section>`;
 
 export const cinta = lista => {
   const fila = lista.map(n => `<span>${logo(n, 26)}${n}</span>`).join('');

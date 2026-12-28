@@ -81,5 +81,35 @@
       "texto": "de memoria en un servidor Go, tras corregir una fuga",
       "enlace": "#c-leak"
     }
-  }
+  },
+  "flotantes": [
+    {
+      "logo": "kubernetes",
+      "x": 12,
+      "y": 16,
+      "giro": -9,
+      "retraso": 0
+    },
+    {
+      "logo": "go",
+      "x": 7,
+      "y": 42,
+      "giro": 8,
+      "retraso": 2
+    },
+    {
+      "logo": "postgresql",
+      "x": 76,
+      "y": 10,
+      "giro": 9,
+      "retraso": 1
+    },
+    {
+      "logo": "flutter",
+      "x": 79,
+      "y": 36,
+      "giro": -8,
+      "retraso": 3
+    }
+  ]
 }

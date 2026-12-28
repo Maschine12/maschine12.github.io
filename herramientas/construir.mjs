@@ -21,9 +21,10 @@ for (const x of [...proyectos.lista, ...casos.lista]) {
 }
 if (errores.length) { console.error(errores.join('\n')); process.exit(1); }
 
+const TRES = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
 const version = r => `${r}?v=${createHash('sha256').update(leerTexto(r)).digest('hex').slice(0, 8)}`;
-const estilos = ['base', 'portada', 'componentes', 'simulaciones', 'arquitecturas', 'codigo', 'infraestructura'].map(n => `<link rel="stylesheet" href="${version(`css/${n}.css`)}">`);
-const mapa = JSON.stringify({ imports: Object.fromEntries(modulos.map(m => ['./' + m, './' + version(m)])) });
+const estilos = ['base', 'portada', 'componentes', 'simulaciones', 'arquitecturas', 'codigo', 'infraestructura', 'sala'].map(n => `<link rel="stylesheet" href="${version(`css/${n}.css`)}">`);
+const mapa = JSON.stringify({ imports: { three: TRES + 'build/three.module.min.js', 'three/addons/': TRES + 'examples/jsm/', ...Object.fromEntries(modulos.map(m => ['./' + m, './' + version(m)])) } });
 
 const html = `<!doctype html>
 <!-- Generado con herramientas/construir.mjs. Edita contenido/ o componentes/, no este archivo. -->
@@ -37,6 +38,7 @@ ${estilos.join('\n')}
 
 ${s.portada(perfil)}
 ${s.cinta(perfil.cinta)}
+${s.sala}
 
 <main>
 
