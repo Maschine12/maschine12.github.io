@@ -32,4 +32,4 @@
 .contacto a:focus-visible,.ct-copiar:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ct-enlaces a:focus-visible{outline-color:var(--orange)}
 @media (max-width:960px){.ct-panel{grid-template-columns:1fr;gap:32px;padding:40px 32px}.ct-enlaces{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.ct-copiar{flex-wrap:nowrap}.ct-copiar span{font-size:13.5px}.ct-panel{padding:32px 20px;border-radius:22px}.ct-chat{padding:22px 18px}.ct-enlaces a{padding:0 14px;gap:9px;font-size:14.5px;min-height:64px}}
+@media (max-width:560px){.ct-copiar{flex-wrap:nowrap}.ct-copiar span{font-size:clamp(11.5px,3.4vw,14px)}.ct-panel{padding:32px 20px;border-radius:22px}.ct-chat{padding:22px 18px}.ct-enlaces a{padding:0 14px;gap:9px;font-size:14.5px;min-height:64px}}
