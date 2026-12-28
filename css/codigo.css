@@ -1,0 +1,15 @@
+/* Código y terminal: siempre oscuros para que los colores se lean igual */
+.cod{margin:16px 0 0;border:1px solid var(--border);border-radius:12px;background:#111;color:#dedede;overflow:hidden}
+.cod figcaption{padding:9px 16px;background:#1c1c1c;border-bottom:1px solid #333;font:600 13px var(--f-mono);color:#b5b5b5}
+.cod pre{margin:0;padding:16px;overflow-x:auto;color-scheme:dark;scrollbar-width:thin}
+.cod pre:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.cod code{font:500 13.5px/1.65 var(--f-mono);background:none;color:inherit;padding:0;white-space:pre}
+.c-com{color:#9a9a9a}.c-str{color:#8fce9b}.c-cla{color:#ff8a5c}.c-num{color:#8ab8ff}
+.term .cmd{color:#fff;font-weight:700}.term .tenue{color:#9a9a9a}.term .bien{color:#6fd884}.term .mal{color:#ff8080}.term .aviso{color:#f0bd4a}
+.term pre{min-height:290px}
+.tec{margin-top:18px;border-top:1px solid var(--border);padding-top:6px}
+.tec summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.tec summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tec p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.tec small{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+.ccard .logos{margin:4px 0 16px}

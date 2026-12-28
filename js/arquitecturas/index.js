@@ -1,5 +1,6 @@
 import { RECORRIDOS } from './datos.js';
 import { h, boton } from '../simulaciones/util.js';
+import { logo } from '../marca.js';
 
 let reloj = null;
 export function detener() { clearInterval(reloj); reloj = null; }
@@ -10,10 +11,10 @@ export function recorrido(id) {
   if (!RECORRIDOS[id]) return null;
   const [titulo, pasos] = RECORRIDOS[id];
   let actual = 0;
-  const items = pasos.map(([icono, nombre, texto], i) => {
+  const items = pasos.map(([icono, nombre, texto, logos, dato], i) => {
     const ic = h('span.rec-i'); ic.innerHTML = `<i data-lucide="${icono}"></i>`;
-    const det = h('div.rec-d', { id: `${id}-r${i}` }, h('p', {}, texto));
-    const b = h('button.rec-b', { type: 'button', 'aria-controls': det.id, onclick: () => { parar(); ir(i); } }, ic, h('span', {}, nombre));
+    const det = h('div.rec-d', { id: `${id}-r${i}` }, h('div', {}, h('p', {}, texto), h('code', {}, dato)));
+    const b = h('button.rec-b', { type: 'button', 'aria-controls': det.id, onclick: () => { parar(); ir(i); } }, ic, h('span', {}, nombre), h('span.rec-l', {}, logos.map(s => logo(s, s))));
     return { li: h('li', {}, b, det), b, det };
   });
   const play = boton('Reproducir', () => (reloj ? parar() : reproducir()), '.sec');

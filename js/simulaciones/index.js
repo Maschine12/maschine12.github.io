@@ -1,3 +1,8 @@
+import { TECNICO } from './codigo.js';
+import { bloque } from '../codigo.js';
+import { logo, iconos } from '../marca.js';
+import { h } from './util.js';
+
 /* Cada simulación es un archivo aparte y se descarga solo cuando se abre. */
 const INFO = {
   cluster: ['Apaga un servidor', 'Tres servidores Proxmox con Kubernetes. Apaga uno y los servicios se mudan solos. Aquí va acelerado: en un corte real toma unos minutos.', 'p-cluster'],
@@ -11,7 +16,7 @@ export function iniciar() {
   const sec = document.getElementById('simulaciones');
   if (!sec) return;
   const tabs = [...sec.querySelectorAll('[data-sim]')], lienzo = sec.querySelector('.sim-lienzo');
-  const tit = sec.querySelector('.sim-t'), txt = sec.querySelector('.sim-d'), caso = sec.querySelector('.sim-caso');
+  const tit = sec.querySelector('.sim-t'), txt = sec.querySelector('.sim-d'), caso = sec.querySelector('.sim-caso'), logos = sec.querySelector('.sim-logos');
   const hechas = {}; let actual = null, enPantalla = false;
 
   async function abrir(id, foco) {
@@ -19,10 +24,14 @@ export function iniciar() {
     actual = id;
     tabs.forEach(t => { const on = t.dataset.sim === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) { lienzo.setAttribute('aria-labelledby', t.id); if (foco) t.focus(); } });
     [tit.textContent, txt.textContent] = INFO[id]; caso.href = '#' + INFO[id][2];
+    const tec = TECNICO[id];
+    logos.replaceChildren(...tec.logos.map(([s, n]) => h('span.lg', { 'data-tip': n }, logo(s, n))));
     if (!hechas[id]) {
       const caja = hechas[id] = document.createElement('div');
       caja.className = 'sim sim-' + id; lienzo.append(caja);
-      try { (await import(`./${id}.js`)).default(caja, () => enPantalla && actual === id && !document.hidden); }
+      try { (await import(`./${id}.js`)).default(caja, () => enPantalla && actual === id && !document.hidden);
+        caja.append(h('details.tec', {}, h('summary', {}, 'Ver el detalle técnico'), h('p', {}, tec.idea), bloque(...tec.codigo), h('small', {}, 'Ejemplo simplificado; no es el código de producción.')));
+        iconos(); }
       catch (e) { caja.remove(); delete hechas[id]; if (actual === id) txt.textContent = 'No se pudo cargar esta simulación. Revisa tu conexión y vuelve a elegirla.'; return; }
     }
     Object.entries(hechas).forEach(([k, c]) => { c.hidden = k !== actual; });

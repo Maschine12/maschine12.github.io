@@ -1,4 +1,5 @@
 import { h, boton, estado, decir } from './util.js';
+import { logo } from '../marca.js';
 
 const PASOS = [
   ['Antes', 'El sistema vive en una máquina virtual y la gente trabaja ahí.', 'vm', 0],
@@ -12,10 +13,10 @@ export default function (raiz) {
   let i = 0;
   const est = estado();
   const pct = h('b', {}, '0 %'), barra = h('i');
-  const gente = () => h('span.gente', {}, '👩‍💻 👨‍💻 👩‍💼');
-  const gv = gente(), gk = gente(), pausa = h('span.pausa', {}, 'En pausa');
-  const vm = h('div.lado', {}, h('b', {}, 'Máquina virtual'), gv);
-  const k8s = h('div.lado', {}, h('b', {}, 'Kubernetes'), gk);
+  const gente = () => h('span.gente', { role: 'img', 'aria-label': 'Usuarios trabajando' }, [1, 2, 3].map(() => h('i', { 'data-lucide': 'circle-user-round' })));
+  let gv = gente(), gk = gente(); const pausa = h('span.pausa', {}, 'En pausa');
+  const vm = h('div.lado', {}, h('b', {}, logo('proxmox'), 'Máquina virtual'), gv);
+  const k8s = h('div.lado', {}, h('b', {}, logo('kubernetes'), 'Kubernetes'), gk);
   const puntos = PASOS.map((p, n) => h('button.paso', { type: 'button', onclick: () => ir(n) }, h('i', {}, String(n + 1)), h('span', {}, p[0])));
   const atras = boton('Volver atrás', () => { ir(0); decir(est, 'Vuelta atrás: los usuarios regresan a la máquina virtual y se investiga con calma.', 'aviso'); }, '.sec');
   const sig = boton('Siguiente paso', () => ir(i === PASOS.length - 1 ? 0 : i + 1));

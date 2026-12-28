@@ -67,6 +67,8 @@
 <link rel="stylesheet" href="css/componentes.css">
 <link rel="stylesheet" href="css/simulaciones.css">
 <link rel="stylesheet" href="css/arquitecturas.css">
+<link rel="stylesheet" href="css/codigo.css">
+<link rel="stylesheet" href="css/infraestructura.css">
 </head>
 <body>
 
@@ -75,6 +77,7 @@
     <span class="logo">RB<span class="accent">.</span></span>
     <div class="links">
       <a href="#proyectos">Proyectos</a>
+      <a href="#arquitectura">Arquitectura</a>
       <a href="#simulaciones">Pruébalo</a>
       <a href="#casos">Casos</a>
       <a href="#stack">Stack</a>
@@ -195,20 +198,7 @@
       <div class="more" hidden><p>Monitoreo de las instancias de un sistema de gestión documental en sedes, hospitales y redes de salud. Dashboards generados por script, uno por instancia, y un panel "leak detector" que proyecta minutos hasta la caída.</p><ul class="tech"><li><img data-slug="prometheus" src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" title="Prometheus" width="18" height="18" loading="lazy" onerror="this.remove()">Prometheus</li><li><img data-slug="grafana" src="https://cdn.simpleicons.org/grafana" alt="Grafana" title="Grafana" width="18" height="18" loading="lazy" onerror="this.remove()">Grafana</li><li><img data-slug="go" src="https://cdn.simpleicons.org/go" alt="Go" title="Go" width="18" height="18" loading="lazy" onerror="this.remove()">Go</li><li><img data-slug="docker" src="https://cdn.simpleicons.org/docker" alt="Docker" title="Docker" width="18" height="18" loading="lazy" onerror="this.remove()">Docker</li></ul></div>
     </article>
     <article class="pcard reveal" data-cat="devops" id="p-cluster">
-      <div class="cover"><svg viewBox="0 0 400 220" aria-hidden="true"><g font-family="JetBrains Mono" font-size="9" fill="#DEDEDE" text-anchor="middle">
-<rect x="16" y="18" width="112" height="128" rx="12" fill="#1a1a1a" stroke="#4D4D4D"/><text x="72" y="136">Proxmox 1</text>
-<rect x="26" y="42" width="92" height="36" rx="8" fill="#262626" stroke="#F25623"/><text x="76" y="64">control</text><circle cx="40" cy="60" r="4" fill="#3fb950"/>
-<rect x="26" y="84" width="92" height="36" rx="8" fill="#262626" stroke="#4D4D4D"/><text x="76" y="106">worker</text><circle cx="40" cy="102" r="4" fill="#3fb950"><animate attributeName="opacity" values="1;.3;1" dur="2s" begin="0.4s" repeatCount="indefinite"/></circle>
-<path id="cl1" d="M72 146 V178" stroke="#4D4D4D" stroke-width="2" stroke-dasharray="4 4"/><circle r="4" fill="#F25623"><animateMotion dur="1.4s" begin="0.3s" repeatCount="indefinite"><mpath href="#cl1"/></animateMotion></circle>
-<rect x="144" y="18" width="112" height="128" rx="12" fill="#1a1a1a" stroke="#4D4D4D"/><text x="200" y="136">Proxmox 2</text>
-<rect x="154" y="42" width="92" height="36" rx="8" fill="#262626" stroke="#F25623"/><text x="204" y="64">control</text><circle cx="168" cy="60" r="4" fill="#3fb950"/>
-<rect x="154" y="84" width="92" height="36" rx="8" fill="#262626" stroke="#4D4D4D"/><text x="204" y="106">worker</text><circle cx="168" cy="102" r="4" fill="#3fb950"><animate attributeName="opacity" values="1;.3;1" dur="2s" begin="0.8s" repeatCount="indefinite"/></circle>
-<path id="cl2" d="M200 146 V178" stroke="#4D4D4D" stroke-width="2" stroke-dasharray="4 4"/><circle r="4" fill="#F25623"><animateMotion dur="1.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#cl2"/></animateMotion></circle>
-<rect x="272" y="18" width="112" height="128" rx="12" fill="#1a1a1a" stroke="#4D4D4D"/><text x="328" y="136">Proxmox 3</text>
-<rect x="282" y="42" width="92" height="36" rx="8" fill="#262626" stroke="#F25623"/><text x="332" y="64">control</text><circle cx="296" cy="60" r="4" fill="#3fb950"/>
-<rect x="282" y="84" width="92" height="36" rx="8" fill="#262626" stroke="#4D4D4D"/><text x="332" y="106">worker</text><circle cx="296" cy="102" r="4" fill="#3fb950"><animate attributeName="opacity" values="1;.3;1" dur="2s" begin="1.2000000000000002s" repeatCount="indefinite"/></circle>
-<path id="cl3" d="M328 146 V178" stroke="#4D4D4D" stroke-width="2" stroke-dasharray="4 4"/><circle r="4" fill="#F25623"><animateMotion dur="1.4s" begin="0.8999999999999999s" repeatCount="indefinite"><mpath href="#cl3"/></animateMotion></circle>
-<rect x="16" y="178" width="368" height="28" rx="10" fill="#1a1a1a" stroke="#4D4D4D"/><text x="200" y="196">SAN · red de 25 Gb</text></g></svg><span class="badge">Alta disponibilidad</span></div>
+      <div class="cover"><svg viewBox="0 0 400 220" aria-hidden="true"><g font-family="Inter,sans-serif" font-weight="600" text-anchor="middle"><rect x="12" y="44" width="282" height="104" rx="12" fill="rgba(50,108,229,.1)" stroke="#5b8def" stroke-dasharray="6 4"/><rect x="20" y="52" width="80" height="88" rx="10" fill="#1a1a1a" stroke="#4D4D4D"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/infrastructure_components/unlabeled/control-plane.svg" x="26" y="62" width="32" height="32"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/infrastructure_components/unlabeled/node.svg" x="62" y="62" width="32" height="32"/><image href="https://cdn.simpleicons.org/proxmox" x="28.5" y="114.5" width="15" height="15"/><text x="69" y="126" fill="#DEDEDE" font-size="10">Proxmox 1</text><path d="M60 148V172" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="4 4"/><rect x="113" y="52" width="80" height="88" rx="10" fill="#1a1a1a" stroke="#4D4D4D"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/infrastructure_components/unlabeled/control-plane.svg" x="119" y="62" width="32" height="32"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/infrastructure_components/unlabeled/node.svg" x="155" y="62" width="32" height="32"/><image href="https://cdn.simpleicons.org/proxmox" x="121.5" y="114.5" width="15" height="15"/><text x="162" y="126" fill="#DEDEDE" font-size="10">Proxmox 2</text><path d="M153 148V172" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="4 4"/><rect x="206" y="52" width="80" height="88" rx="10" fill="#1a1a1a" stroke="#4D4D4D"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/infrastructure_components/unlabeled/control-plane.svg" x="212" y="62" width="32" height="32"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/infrastructure_components/unlabeled/node.svg" x="248" y="62" width="32" height="32"/><image href="https://cdn.simpleicons.org/proxmox" x="214.5" y="114.5" width="15" height="15"/><text x="255" y="126" fill="#DEDEDE" font-size="10">Proxmox 3</text><path d="M246 148V172" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="4 4"/><rect x="12" y="172" width="282" height="34" rx="10" fill="#1a1a1a" stroke="#4D4D4D"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/resources/unlabeled/pv.svg" x="78" y="177" width="24" height="24"/><text x="174" y="193" fill="#DEDEDE" font-size="11">Almacenamiento SAN</text><rect x="318" y="44" width="70" height="162" rx="12" fill="rgba(255,153,0,.07)" stroke="#d98a1f"/><image href="https://cdn.jsdelivr.net/npm/aws-icons@3.3.0/icons/architecture-service/AmazonSimpleStorageService.svg" x="332" y="89" width="42" height="42"/><text x="353" y="150" fill="#DEDEDE" font-size="11">Amazon S3</text><path id="cs3" d="M294 189H306V110H328" fill="none" stroke="#F25623" stroke-width="2"/><circle r="4" fill="#F25623"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#cs3"/></animateMotion></circle></g></svg><span class="badge">Alta disponibilidad</span></div>
       <div class="pbody">
         <h3><span class="ico"><i data-lucide="boxes"></i></span>Clúster Proxmox + Kubernetes</h3>
         <p>De máquinas virtuales sueltas a un k3s en alta disponibilidad con 9 entidades en producción.</p>
@@ -218,18 +208,7 @@
       <div class="more" hidden><p><button class="probar" type="button" data-probar="cluster">Probar la simulación</button></p><p>Uní <b>3 servidores Proxmox</b> con almacenamiento SAN y monté encima un <b>k3s de 6 nodos</b> (3 de control y 3 de trabajo): API con IP virtual, discos replicados con Longhorn y PostgreSQL con CloudNativePG.</p><p>En diciembre de 2026 corría <b>280 pods y 104 volúmenes</b>. Las bases se respaldan cada 4 horas en la SAN y cada noche se suben cifradas a AWS S3, con alerta por Telegram si algo falla.</p><ul class="tech"><li><img data-slug="proxmox" src="https://cdn.simpleicons.org/proxmox" alt="Proxmox VE" title="Proxmox VE" width="18" height="18" loading="lazy" onerror="this.remove()">Proxmox VE</li><li><img data-slug="k3s" src="https://cdn.simpleicons.org/k3s" alt="k3s" title="k3s" width="18" height="18" loading="lazy" onerror="this.remove()">k3s</li><li><img data-slug="rancher" src="https://cdn.simpleicons.org/rancher" alt="Rancher" title="Rancher" width="18" height="18" loading="lazy" onerror="this.remove()">Rancher</li><li><img data-slug="postgresql" src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" title="PostgreSQL" width="18" height="18" loading="lazy" onerror="this.remove()">PostgreSQL</li><li><img data-slug="prometheus" src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" title="Prometheus" width="18" height="18" loading="lazy" onerror="this.remove()">Prometheus</li><li>AWS S3</li><li>Longhorn</li><li>CloudNativePG</li><li>kube-vip</li><li>Kyverno</li><li>OpenTofu</li></ul></div>
     </article>
     <article class="pcard reveal" data-cat="devops" id="p-gitops">
-      <div class="cover"><svg viewBox="0 0 400 220" aria-hidden="true"><defs><path id="gp1" d="M86 110 H160"/><path id="gp2" d="M240 110 H300"/></defs>
-<g font-family="JetBrains Mono" font-size="9" fill="#DEDEDE" text-anchor="middle">
-<rect x="16" y="80" width="70" height="60" rx="12" fill="#1a1a1a" stroke="#4D4D4D"/><text x="51" y="106">git</text><text x="51" y="120" fill="#9a9a9a" font-size="7.5">manifests</text>
-<rect x="160" y="70" width="80" height="80" rx="40" fill="#1a1a1a" stroke="#F25623" stroke-width="2"/><text x="200" y="106">Argo CD</text><text x="200" y="120" fill="#9a9a9a" font-size="7.5">sync</text>
-<circle cx="200" cy="110" r="46" fill="none" stroke="#F25623" stroke-width="1.5" stroke-dasharray="6 8"><animateTransform attributeName="transform" type="rotate" from="0 200 110" to="360 200 110" dur="8s" repeatCount="indefinite"/></circle>
-<rect x="300" y="30" width="86" height="160" rx="12" fill="#1a1a1a" stroke="#4D4D4D"/><text x="343" y="50">k3s</text></g>
-<g fill="#262626" stroke="#4D4D4D"><rect x="312" y="62" width="62" height="26" rx="6"/><rect x="312" y="96" width="62" height="26" rx="6"/><rect x="312" y="130" width="62" height="26" rx="6"/></g>
-<g fill="#3fb950"><circle cx="324" cy="75" r="4"/><circle cx="324" cy="109" r="4"/><circle cx="324" cy="143" r="4"><animate attributeName="fill" values="#4D4D4D;#4D4D4D;#3fb950" keyTimes="0;.6;1" dur="3s" repeatCount="indefinite"/></circle></g>
-<g fill="#DEDEDE"><rect x="334" y="72" width="30" height="5" rx="2"/><rect x="334" y="106" width="30" height="5" rx="2"/><rect x="334" y="140" width="30" height="5" rx="2"/></g>
-<path d="M86 110 H160 M240 110 H300" stroke="#4D4D4D" stroke-width="2" stroke-dasharray="4 4"/>
-<circle r="5" fill="#F25623"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#gp1"/></animateMotion></circle>
-<circle r="5" fill="#F25623"><animateMotion dur="1.5s" begin=".75s" repeatCount="indefinite"><mpath href="#gp2"/></animateMotion></circle></svg><span class="badge">GitOps</span></div>
+      <div class="cover"><svg viewBox="0 0 400 220" aria-hidden="true"><g font-family="Inter,sans-serif" font-weight="600" text-anchor="middle"><image href="https://cdn.simpleicons.org/git" x="27" y="89" width="42" height="42"/><text x="48" y="150" fill="#DEDEDE" font-size="11">Git</text><image href="https://cdn.simpleicons.org/argo" x="135" y="85" width="50" height="50"/><text x="160" y="168" fill="#DEDEDE" font-size="11">Argo CD</text><circle cx="160" cy="110" r="38" fill="none" stroke="#F25623" stroke-width="1.5" stroke-dasharray="6 8"><animateTransform attributeName="transform" type="rotate" from="0 160 110" to="360 160 110" dur="8s" repeatCount="indefinite"/></circle><rect x="244" y="36" width="142" height="160" rx="12" fill="rgba(50,108,229,.1)" stroke="#5b8def" stroke-dasharray="6 4"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/resources/unlabeled/deploy.svg" x="262" y="58" width="40" height="40"/><text x="282" y="112" fill="#DEDEDE" font-size="10">Deployment</text><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/resources/unlabeled/svc.svg" x="328" y="58" width="40" height="40"/><text x="348" y="112" fill="#DEDEDE" font-size="10">Service</text><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/resources/unlabeled/pod.svg" x="262" y="128" width="40" height="40"/><image href="https://cdn.jsdelivr.net/gh/kubernetes/community@fe52063599ddeecef8f13aaa405d5d382e87ba49/icons/svg/resources/unlabeled/pod.svg" x="328" y="128" width="40" height="40"/><text x="315" y="184" fill="#DEDEDE" font-size="10">Pods</text><path id="gp1" d="M74 110H118" stroke="#8a8a8a" stroke-width="2"/><path id="gp2" d="M202 110H242" stroke="#8a8a8a" stroke-width="2"/><circle r="4.5" fill="#F25623"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite"><mpath href="#gp1"/></animateMotion></circle><circle r="4.5" fill="#F25623"><animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite"><mpath href="#gp2"/></animateMotion></circle></g></svg><span class="badge">GitOps</span></div>
       <div class="pbody">
         <h3><span class="ico"><i data-lucide="git-branch"></i></span>Plataforma GitOps y backups</h3>
         <p>Réplica entre sedes en k3s con Argo CD y backups propios en Rust.</p>
@@ -259,8 +238,17 @@
   <p class="note">Algunos sistemas requieren cuenta institucional. El código es privado de la institución; con gusto explico la arquitectura en una entrevista.</p>
 </section>
 
+<section id="arquitectura">
+  <h2 class="reveal"><span class="num">02</span>Arquitectura</h2>
+  <div class="infra">
+    <p class="intro">La plataforma que monté en producción, en versión simplificada. Elige un flujo para ver por dónde pasan los datos.</p>
+    <div id="diagrama-infra"></div>
+    <p class="creditos">Iconos: Kubernetes, AWS Architecture Icons y Simple Icons. Las marcas pertenecen a sus dueños.</p>
+  </div>
+</section>
+
 <section id="simulaciones">
-  <h2 class="reveal"><span class="num">02</span>Pruébalo tú</h2>
+  <h2 class="reveal"><span class="num">03</span>Pruébalo tú</h2>
   <div class="simbox">
     <div class="simtabs" role="tablist" aria-label="Simulaciones">
       <button type="button" role="tab" id="st-cluster" data-sim="cluster" aria-selected="false" aria-controls="sim-lienzo"><i data-lucide="server-off"></i>Clúster</button>
@@ -269,18 +257,19 @@
       <button type="button" role="tab" id="st-marcaciones" data-sim="marcaciones" aria-selected="false" aria-controls="sim-lienzo"><i data-lucide="fingerprint"></i>Marcaciones</button>
       <button type="button" role="tab" id="st-resolucion" data-sim="resolucion" aria-selected="false" aria-controls="sim-lienzo"><i data-lucide="stamp"></i>Resoluciones</button>
     </div>
-    <div class="simcab"><div><h3 class="sim-t">Apaga un servidor</h3><p class="sim-d">Problemas reales que resolví, convertidos en simulaciones que puedes manejar.</p></div><a class="sim-caso" href="#p-cluster">Ver el caso real</a></div>
+    <div class="simcab"><div><h3 class="sim-t">Apaga un servidor</h3><p class="sim-d">Problemas reales que resolví, convertidos en simulaciones que puedes manejar.</p><div class="logos sim-logos"></div></div><a class="sim-caso" href="#p-cluster">Ver el caso real</a></div>
     <div id="sim-lienzo" class="sim-lienzo" role="tabpanel"></div>
   </div>
 </section>
 
 <section id="casos">
-  <h2 class="reveal"><span class="num">03</span>Casos reales</h2>
+  <h2 class="reveal"><span class="num">04</span>Casos reales</h2>
   <div class="cgrid">
     <article class="ccard reveal" id="c-leak">
       <div class="chead"><span class="ico"><i data-lucide="memory-stick"></i></span><span class="metric"><span data-count="-81">0</span> %</span><span class="unit">memoria heap</span></div>
       <h3>El memory leak que el GC no podía arreglar</h3>
       <p>2,3 GB de RAM y subiendo. La causa: 16 000 goroutines huérfanas.</p>
+      <div class="logos"><span class="lg" data-tip="Go"><img data-slug="go" src="https://cdn.simpleicons.org/go" alt="Go" width="22" height="22" loading="lazy" onerror="this.remove()"></span><span class="lg" data-tip="Prometheus"><img data-slug="prometheus" src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" width="22" height="22" loading="lazy" onerror="this.remove()"></span><span class="lg" data-tip="Grafana"><img data-slug="grafana" src="https://cdn.simpleicons.org/grafana" alt="Grafana" width="22" height="22" loading="lazy" onerror="this.remove()"></span></div>
       <button class="more-btn" type="button">Ver caso<i data-lucide="arrow-right"></i></button>
       <div class="more" hidden><p><button class="probar" type="button" data-probar="fuga">Probar la simulación</button></p>
         <div class="tabs" role="tablist"><button class="on" data-t="0">Problema</button><button data-t="1">Solución</button><button data-t="2">Resultado</button></div>
@@ -292,6 +281,7 @@
       <div class="chead"><span class="ico"><i data-lucide="boxes"></i></span><span class="metric"><span data-count="9">0</span></span><span class="unit">entidades migradas</span></div>
       <h3>Mudar producción a Kubernetes en minutos</h3>
       <p>Nueve entidades pasaron de máquinas virtuales al clúster con cortes de minutos.</p>
+      <div class="logos"><span class="lg" data-tip="Proxmox VE"><img data-slug="proxmox" src="https://cdn.simpleicons.org/proxmox" alt="Proxmox VE" width="22" height="22" loading="lazy" onerror="this.remove()"></span><span class="lg" data-tip="k3s"><img data-slug="k3s" src="https://cdn.simpleicons.org/k3s" alt="k3s" width="22" height="22" loading="lazy" onerror="this.remove()"></span><span class="lg" data-tip="PostgreSQL"><img data-slug="postgresql" src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" width="22" height="22" loading="lazy" onerror="this.remove()"></span></div>
       <button class="more-btn" type="button">Ver caso<i data-lucide="arrow-right"></i></button>
       <div class="more" hidden><p><button class="probar" type="button" data-probar="migracion">Probar la simulación</button></p>
         <div class="tabs" role="tablist"><button class="on" data-t="0">Problema</button><button data-t="1">Solución</button><button data-t="2">Resultado</button></div>
@@ -302,6 +292,7 @@
       <div class="chead"><span class="ico"><i data-lucide="fingerprint"></i></span><span class="metric"><span data-count="72">0</span> h</span><span class="unit">ventana de recuperación</span></div>
       <h3>Las marcaciones que "desaparecían"</h3>
       <p>Una sede sin internet perdía marcaciones. Ahora las recupera solas.</p>
+      <div class="logos"><span class="lg" data-tip="Go"><img data-slug="go" src="https://cdn.simpleicons.org/go" alt="Go" width="22" height="22" loading="lazy" onerror="this.remove()"></span><span class="lg" data-tip="PostgreSQL"><img data-slug="postgresql" src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" width="22" height="22" loading="lazy" onerror="this.remove()"></span></div>
       <button class="more-btn" type="button">Ver caso<i data-lucide="arrow-right"></i></button>
       <div class="more" hidden><p><button class="probar" type="button" data-probar="marcaciones">Probar la simulación</button></p>
         <div class="tabs" role="tablist"><button class="on" data-t="0">Problema</button><button data-t="1">Solución</button><button data-t="2">Resultado</button></div>
@@ -325,6 +316,7 @@
       <div class="chead"><span class="ico"><i data-lucide="stamp"></i></span><span class="metric"><span data-count="3">0</span></span><span class="unit">invariantes en backend</span></div>
       <h3>Una resolución numerada sin firmas</h3>
       <p>Construí el módulo de Resoluciones y blindé su flujo legal.</p>
+      <div class="logos"><span class="lg" data-tip="Go"><img data-slug="go" src="https://cdn.simpleicons.org/go" alt="Go" width="22" height="22" loading="lazy" onerror="this.remove()"></span><span class="lg" data-tip="PostgreSQL"><img data-slug="postgresql" src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" width="22" height="22" loading="lazy" onerror="this.remove()"></span></div>
       <button class="more-btn" type="button">Ver caso<i data-lucide="arrow-right"></i></button>
       <div class="more" hidden><p><button class="probar" type="button" data-probar="resolucion">Probar la simulación</button></p>
         <div class="tabs" role="tablist"><button class="on" data-t="0">Problema</button><button data-t="1">Solución</button><button data-t="2">Resultado</button></div>
@@ -356,7 +348,7 @@
 </section>
 
 <section id="stack">
-  <h2 class="reveal"><span class="num">04</span>Stack</h2>
+  <h2 class="reveal"><span class="num">05</span>Stack</h2>
   <div class="stack">
     <div><h4><i data-lucide="server"></i>Backend</h4><ul class="tech"><li><img data-slug="go" src="https://cdn.simpleicons.org/go" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Go</li><li>Fiber</li><li>Gin</li><li>GORM</li><li><img data-slug="python" src="https://cdn.simpleicons.org/python" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Python</li><li><img data-slug="django" src="https://cdn.simpleicons.org/django" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Django</li><li><img data-slug="fastapi" src="https://cdn.simpleicons.org/fastapi" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">FastAPI</li><li><img data-slug="openjdk" src="https://cdn.simpleicons.org/openjdk" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Java</li><li><img data-slug="springboot" src="https://cdn.simpleicons.org/springboot" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Spring Boot</li><li><img data-slug="php" src="https://cdn.simpleicons.org/php" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">PHP</li><li><img data-slug="laravel" src="https://cdn.simpleicons.org/laravel" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Laravel</li><li><img data-slug="dotnet" src="https://cdn.simpleicons.org/dotnet" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">C# / .NET</li><li><img data-slug="nodedotjs" src="https://cdn.simpleicons.org/nodedotjs" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Node.js</li><li><img data-slug="express" src="https://cdn.simpleicons.org/express" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Express</li><li><img data-slug="nestjs" src="https://cdn.simpleicons.org/nestjs" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">NestJS</li><li>APIs REST</li><li><img data-slug="graphql" src="https://cdn.simpleicons.org/graphql" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">GraphQL</li><li>gRPC</li><li>WebSockets</li><li>SSE</li><li><img data-slug="apachekafka" src="https://cdn.simpleicons.org/apachekafka" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Kafka</li></ul></div>
     <div><h4><i data-lucide="layout-dashboard"></i>Frontend y móvil</h4><ul class="tech"><li><img data-slug="nextdotjs" src="https://cdn.simpleicons.org/nextdotjs" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Next.js</li><li><img data-slug="react" src="https://cdn.simpleicons.org/react" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">React</li><li><img data-slug="angular" src="https://cdn.simpleicons.org/angular" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Angular</li><li><img data-slug="vuedotjs" src="https://cdn.simpleicons.org/vuedotjs" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Vue</li><li><img data-slug="typescript" src="https://cdn.simpleicons.org/typescript" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">TypeScript</li><li><img data-slug="astro" src="https://cdn.simpleicons.org/astro" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Astro</li><li><img data-slug="html5" src="https://cdn.simpleicons.org/html5" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">HTML</li><li><img data-slug="css" src="https://cdn.simpleicons.org/css" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">CSS</li><li><img data-slug="sass" src="https://cdn.simpleicons.org/sass" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Sass</li><li><img data-slug="tailwindcss" src="https://cdn.simpleicons.org/tailwindcss" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Tailwind</li><li><img data-slug="flutter" src="https://cdn.simpleicons.org/flutter" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Flutter</li></ul></div>
@@ -372,7 +364,7 @@
 </section>
 
 <section id="contacto" class="contact">
-  <h2 class="reveal"><span class="num">05</span>¿Hablamos?</h2>
+  <h2 class="reveal"><span class="num">06</span>¿Hablamos?</h2>
   <p>Estoy <b>abierto a trabajar</b> en roles <b>Frontend, Backend, Full-Stack, Móvil o Platform/DevOps</b>, en empresa privada o pública, <b>en el Perú o en el extranjero</b>: presencial (con disponibilidad para reubicarme), híbrido o 100% remoto para equipos de cualquier país.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:richard.huaman.develop@gmail.com">richard.huaman.develop@gmail.com</a>
