@@ -121,3 +121,5 @@ body.lock{overflow:hidden}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+.pcard[hidden]{display:none}

@@ -1,0 +1,17 @@
+# Cómo editar el portafolio
+
+`index.html` se genera: no lo edites a mano.
+
+| Quiero cambiar | Archivo |
+|---|---|
+| Portada, botones, contacto | `perfil.json` |
+| Un proyecto (agregar, quitar, ordenar) | `proyectos.json` y su dibujo en `portadas/` |
+| Un caso real | `casos.json` y, si lleva, su figura en `figuras/` |
+| Tecnologías y sus logos | `stack.json` y `tecnologias.json` |
+| Un diagrama | `js/diagramas/` (un archivo de datos por diagrama, sumado en `index.js`) |
+
+Después de editar, y antes de publicar:
+
+    node herramientas/construir.mjs
+
+Avisa si hay un id repetido o si un proyecto apunta a una simulación o diagrama que no existe.

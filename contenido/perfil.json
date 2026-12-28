@@ -1,0 +1,85 @@
+{
+  "rotulo": "// full-stack · backend · mobile · platform",
+  "nombre": "Richard Bruno",
+  "apellidos": "Huaman Peralta",
+  "especialidad": "Go · Next.js · Flutter · PostgreSQL · Kubernetes · Observabilidad",
+  "presentacion": "Construyo y opero <b>sistemas en producción de punta a punta</b>: backend en Go, frontend en Next.js, <b>apps móviles en Flutter</b>, infraestructura con Kubernetes y monitoreo. Mi experiencia viene de sistemas críticos del sector público (obras, asistencia biométrica multisede, gestión documental con firma digital y SSO) y busco aportar en <b>empresas privadas o públicas</b>.",
+  "estado": "Disponible en todo el Perú y el extranjero: presencial, híbrido o remoto",
+  "foto": {
+    "url": "assets/foto-richard.jpg",
+    "alt": "Richard Bruno Huaman Peralta, desarrollador Full-Stack y Backend en Perú",
+    "recorte": "assets/richard-recorte.webp"
+  },
+  "botones": [
+    {
+      "texto": "Descargar CV",
+      "url": "assets/CV-Richard-Bruno-Huaman-Peralta-ES.pdf",
+      "principal": true,
+      "descarga": true
+    },
+    {
+      "texto": "CV (EN)",
+      "url": "assets/CV-Richard-Bruno-Huaman-Peralta-EN.pdf",
+      "descarga": true
+    },
+    {
+      "texto": "LinkedIn",
+      "url": "https://www.linkedin.com/in/richard-bruno-dev"
+    },
+    {
+      "texto": "GitHub",
+      "url": "https://github.com/Maschine12"
+    }
+  ],
+  "cinta": [
+    "Go",
+    "Next.js",
+    "Flutter",
+    "PostgreSQL",
+    "Kubernetes",
+    "Docker",
+    "Kafka",
+    "Argo CD",
+    "Prometheus",
+    "Grafana",
+    "Rust",
+    "React",
+    "TypeScript",
+    "Redis",
+    "MinIO",
+    "Traefik",
+    "Linux",
+    "GitHub Actions"
+  ],
+  "contacto": {
+    "texto": "Estoy <b>abierto a trabajar</b> en roles <b>Frontend, Backend, Full-Stack, Móvil o Platform/DevOps</b>, en empresa privada o pública, <b>en el Perú o en el extranjero</b>: presencial (con disponibilidad para reubicarme), híbrido o 100% remoto para equipos de cualquier país.",
+    "botones": [
+      {
+        "texto": "richard.huaman.develop@gmail.com",
+        "url": "mailto:richard.huaman.develop@gmail.com",
+        "principal": true
+      },
+      {
+        "texto": "WhatsApp +51 900 279 980",
+        "url": "https://wa.me/51900279980?text=Hola%20Richard%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
+      },
+      {
+        "texto": "LinkedIn",
+        "url": "https://www.linkedin.com/in/richard-bruno-dev"
+      }
+    ]
+  },
+  "pie": "© 2026 Richard Bruno Huaman Peralta · Ayacucho, Perú",
+  "frase": "Construyo sistemas completos: backend, web, móvil y los servidores donde corren.",
+  "destacado": {
+    "rotulo": "Proyecto destacado",
+    "titulo": "Clúster Proxmox + Kubernetes",
+    "texto": "Nueve entidades en producción, con alta disponibilidad y respaldos cifrados en AWS.",
+    "enlace": "#p-cluster",
+    "cifra": {
+      "valor": "−81 %",
+      "texto": "de memoria en un servidor Go, tras corregir una fuga",
+      "enlace": "#c-leak"
+    }
+  }
+}

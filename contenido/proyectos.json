@@ -1,0 +1,284 @@
+{
+  "filtros": [
+    {
+      "id": "all",
+      "nombre": "Todos"
+    },
+    {
+      "id": "backend",
+      "nombre": "Backend"
+    },
+    {
+      "id": "web",
+      "nombre": "Web"
+    },
+    {
+      "id": "movil",
+      "nombre": "Móvil"
+    },
+    {
+      "id": "devops",
+      "nombre": "DevOps"
+    }
+  ],
+  "nota": "Algunos sistemas requieren cuenta institucional. El código es privado de la institución; con gusto explico la arquitectura en una entrevista.",
+  "lista": [
+    {
+      "id": "p-supervision",
+      "titulo": "Sistema de Supervisión",
+      "icono": "hard-hat",
+      "filtros": [
+        "web",
+        "movil",
+        "backend"
+      ],
+      "etiqueta": "Web + App",
+      "resumen": "Obras públicas de 11 provincias en un mapa en vivo, con app móvil para campo.",
+      "logos": [
+        "Go",
+        "Next.js",
+        "Flutter",
+        "Mapbox",
+        "PostgreSQL",
+        "MinIO",
+        "Kafka",
+        "Docker",
+        "Traefik"
+      ],
+      "detalle": [
+        "Plataforma de georreferencia y control de obras: mapa con relieve 3D, expediente técnico, dashboards de avance físico y presupuestal y API de datos abiertos.",
+        "<b>App móvil en Flutter</b> para supervisores y personal de obra: mapas Mapbox, GPS, fotos de avance desde campo y asistencia, con inicio de sesión SSO.",
+        "<b>Lideré su desarrollo.</b>"
+      ],
+      "tecnologias": [
+        "Go",
+        "Next.js",
+        "Flutter",
+        "Mapbox",
+        "PostgreSQL",
+        "MinIO",
+        "Kafka",
+        "Docker",
+        "Traefik"
+      ],
+      "sitio": {
+        "url": "https://supervision.regionayacucho.gob.pe/",
+        "texto": "Ver sitio"
+      }
+    },
+    {
+      "id": "p-siscore",
+      "titulo": "SISCORE",
+      "icono": "fingerprint",
+      "filtros": [
+        "backend",
+        "movil"
+      ],
+      "etiqueta": "Biométricos + App",
+      "resumen": "Asistencia biométrica multisede y app de marcación con foto y GPS.",
+      "logos": [
+        "Go",
+        "Next.js",
+        "Flutter",
+        "PostgreSQL",
+        "Docker",
+        "Traefik"
+      ],
+      "detalle": [
+        "Implementé en Go el protocolo de los relojes <b>ZKTeco (iClock/ADMS)</b> e hice ingeniería inversa de la API de <b>BioTime</b> para sincronizar marcaciones y recuperar las de equipos desconectados. Papeletas digitales y permisos RBAC.",
+        "<b>App móvil en Flutter</b> para teletrabajo: marcación con foto y geolocalización, login SSO con Zitadel (deep link) y reportes en PDF.",
+        "Base de mi tesis."
+      ],
+      "tecnologias": [
+        "Go",
+        "Next.js",
+        "Flutter",
+        "PostgreSQL",
+        "Docker",
+        "Traefik"
+      ],
+      "sitio": {
+        "url": "https://siscore.regionayacucho.gob.pe/",
+        "texto": "Vía intranet (SSO)"
+      },
+      "diagrama": "asistencia",
+      "simulacion": "marcaciones"
+    },
+    {
+      "id": "p-intranet",
+      "titulo": "Intranet, SSO e interoperabilidad",
+      "icono": "key-round",
+      "filtros": [
+        "web",
+        "backend"
+      ],
+      "etiqueta": "SSO",
+      "resumen": "Un solo login para todos los sistemas y un bus de eventos entre ellos.",
+      "logos": [
+        "Go",
+        "Astro",
+        "OpenID Connect",
+        "Kafka",
+        "Docker",
+        "Traefik"
+      ],
+      "detalle": [
+        "Portal único con inicio de sesión institucional (<b>Zitadel, OIDC/PKCE</b>): cambiar de cuenta se refleja al instante en los demás sistemas vía <b>Kafka + SSE</b>.",
+        "Bus de eventos Kafka seguro (SASL/SCRAM, ACLs) y API de interoperabilidad entre instituciones con JWT, API keys y auditoría."
+      ],
+      "tecnologias": [
+        "Go",
+        "Astro",
+        "OpenID Connect",
+        "Kafka",
+        "Docker",
+        "Traefik"
+      ],
+      "sitio": {
+        "url": "https://intranet.regionayacucho.gob.pe/",
+        "texto": "Ver sitio"
+      },
+      "diagrama": "acceso"
+    },
+    {
+      "id": "p-glpi",
+      "titulo": "GLPI: mesa de ayuda TI",
+      "icono": "life-buoy",
+      "filtros": [
+        "devops"
+      ],
+      "etiqueta": "ITSM",
+      "resumen": "Tickets, incidencias e inventario de TI de toda la institución.",
+      "logos": [
+        "PHP",
+        "MariaDB",
+        "Docker",
+        "Nginx"
+      ],
+      "detalle": [
+        "Implementé y desplegué GLPI como mesa de ayuda e inventario de TI: gestión de tickets e incidencias y control de activos, publicado detrás de Nginx en Docker."
+      ],
+      "tecnologias": [
+        "PHP",
+        "MariaDB",
+        "Docker",
+        "Nginx"
+      ],
+      "sitio": {
+        "url": "https://glpi.regionayacucho.gob.pe/",
+        "texto": "Ver sitio"
+      }
+    },
+    {
+      "id": "p-obs",
+      "titulo": "Observabilidad",
+      "icono": "activity",
+      "filtros": [
+        "devops",
+        "backend"
+      ],
+      "etiqueta": "−81 % RAM",
+      "resumen": "Prometheus + Grafana para decenas de instancias en sedes y hospitales.",
+      "logos": [
+        "Prometheus",
+        "Grafana",
+        "Go",
+        "Docker"
+      ],
+      "detalle": [
+        "Monitoreo de las instancias de un sistema de gestión documental en sedes, hospitales y redes de salud. Dashboards generados por script, uno por instancia, y un panel \"leak detector\" que proyecta minutos hasta la caída."
+      ],
+      "tecnologias": [
+        "Prometheus",
+        "Grafana",
+        "Go",
+        "Docker"
+      ],
+      "simulacion": "fuga"
+    },
+    {
+      "id": "p-cluster",
+      "titulo": "Clúster Proxmox + Kubernetes",
+      "icono": "boxes",
+      "filtros": [
+        "devops"
+      ],
+      "etiqueta": "Alta disponibilidad",
+      "resumen": "De máquinas virtuales sueltas a un k3s en alta disponibilidad con 9 entidades en producción.",
+      "logos": [
+        "Proxmox VE",
+        "k3s",
+        "Rancher",
+        "PostgreSQL",
+        "Prometheus"
+      ],
+      "detalle": [
+        "Uní <b>3 servidores Proxmox</b> con almacenamiento SAN y monté encima un <b>k3s de 6 nodos</b> (3 de control y 3 de trabajo): API con IP virtual, discos replicados con Longhorn y PostgreSQL con CloudNativePG.",
+        "En diciembre de 2026 corría <b>280 pods y 104 volúmenes</b>. Las bases se respaldan cada 4 horas en la SAN y cada noche se suben cifradas a AWS S3, con alerta por Telegram si algo falla."
+      ],
+      "tecnologias": [
+        "Proxmox VE",
+        "k3s",
+        "Rancher",
+        "PostgreSQL",
+        "Prometheus",
+        "AWS S3",
+        "Longhorn",
+        "CloudNativePG",
+        "kube-vip",
+        "Kyverno",
+        "OpenTofu"
+      ],
+      "simulacion": "cluster",
+      "diagrama": "cluster"
+    },
+    {
+      "id": "p-gitops",
+      "titulo": "Plataforma GitOps y backups",
+      "icono": "git-branch",
+      "filtros": [
+        "devops"
+      ],
+      "etiqueta": "GitOps",
+      "resumen": "Réplica entre sedes en k3s con Argo CD y backups propios en Rust.",
+      "logos": [
+        "k3s",
+        "Argo CD",
+        "WireGuard",
+        "Rust",
+        "GitHub Actions"
+      ],
+      "detalle": [
+        "Réplica de documentos entre sedes y la sede central sobre <b>k3s con Kustomize y Argo CD</b>, políticas Kyverno y red privada WireGuard.",
+        "Procesador de backups propio en <b>Rust</b> (MinIO → zstd → SFTP) con CI en GitHub Actions y runbooks de restauración."
+      ],
+      "tecnologias": [
+        "k3s",
+        "Argo CD",
+        "WireGuard",
+        "Rust",
+        "GitHub Actions"
+      ],
+      "diagrama": "cluster"
+    },
+    {
+      "id": "p-firmador",
+      "titulo": "Firmador digital en Rust",
+      "icono": "file-signature",
+      "filtros": [
+        "backend"
+      ],
+      "etiqueta": "Proyecto personal",
+      "resumen": "Firma PAdES con DNIe y validación de la cadena de certificados.",
+      "logos": [
+        "Rust"
+      ],
+      "detalle": [
+        "Proyecto personal: firma PAdES de PDF, firma con DNIe (PKCS#11) y validación de la cadena de certificados, con un análisis de brechas frente a la guía de acreditación de INDECOPI (IOFE)."
+      ],
+      "tecnologias": [
+        "Rust"
+      ]
+    }
+  ]
+}

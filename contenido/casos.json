@@ -1,0 +1,147 @@
+{
+  "lista": [
+    {
+      "id": "c-leak",
+      "titulo": "El memory leak que el GC no podía arreglar",
+      "icono": "memory-stick",
+      "cifra": {
+        "valor": -81,
+        "sufijo": "%",
+        "unidad": "memoria heap"
+      },
+      "resumen": "2,3 GB de RAM y subiendo. La causa: 16 000 goroutines huérfanas.",
+      "logos": [
+        "Go",
+        "Prometheus",
+        "Grafana"
+      ],
+      "simulacion": "fuga",
+      "problema": "Un servidor Go en producción crecía hasta <b>2,3 GB de RAM</b> y terminaba saturado, con tráfico bajo.",
+      "solucion": [
+        "pprof + métricas del runtime en Prometheus.",
+        "\"Leak detector\" en Grafana: goroutines vs memoria.",
+        "Cortar conexiones SSE huérfanas y liberar buffers keep-alive.",
+        "Polling de sesión de 10 s → 60 s, pausado si la pestaña no está visible."
+      ],
+      "resultado": [
+        {
+          "valor": "−81 %",
+          "texto": "heap promedio"
+        },
+        {
+          "valor": "243 MB",
+          "texto": "pico (antes 2,3 GB)"
+        },
+        {
+          "valor": "2 241",
+          "texto": "goroutines (antes 16 267)"
+        }
+      ],
+      "figura": "leak"
+    },
+    {
+      "id": "c-migracion",
+      "titulo": "Mudar producción a Kubernetes en minutos",
+      "icono": "boxes",
+      "cifra": {
+        "valor": 9,
+        "sufijo": "",
+        "unidad": "entidades migradas"
+      },
+      "resumen": "Nueve entidades pasaron de máquinas virtuales al clúster con cortes de minutos.",
+      "logos": [
+        "Proxmox VE",
+        "k3s",
+        "PostgreSQL"
+      ],
+      "simulacion": "migracion",
+      "problema": "La gestión documental de cada entidad vivía en <b>máquinas virtuales sueltas</b>. Copiar bases y documentos con el sistema apagado habría significado horas sin servicio.",
+      "solucion": [
+        "Copia en vivo de bases y documentos mientras la gente seguía trabajando.",
+        "Validación entre origen y destino antes de cada corte.",
+        "Corte por script, con ensayo previo y vuelta atrás preparada.",
+        "Lista de errores propios y la regla que dejó cada uno."
+      ],
+      "resultado": [
+        {
+          "valor": "109 s",
+          "texto": "el corte más corto de la última tanda"
+        },
+        {
+          "valor": "27 s",
+          "texto": "para vaciar un nodo: 23 servicios, sin corte"
+        },
+        {
+          "valor": "2–8 min",
+          "texto": "de corte por entidad, en general"
+        }
+      ]
+    },
+    {
+      "id": "c-marc",
+      "titulo": "Las marcaciones que \"desaparecían\"",
+      "icono": "fingerprint",
+      "cifra": {
+        "valor": 72,
+        "sufijo": "h",
+        "unidad": "ventana de recuperación"
+      },
+      "resumen": "Una sede sin internet perdía marcaciones. Ahora las recupera solas.",
+      "logos": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "simulacion": "marcaciones",
+      "problema": "Cuando una sede perdía internet, el reloj guardaba las marcaciones pero algunas <b>nunca llegaban</b>. RR. HH. corregía faltas a mano.",
+      "solucion": [
+        "<b>Watermark por terminal</b>: un equipo sin red no arrastra a los demás.",
+        "<b>Solape de 72 h</b> e inserción idempotente.",
+        "Al reconectar, el servidor pide el historial (<code>DATA QUERY ATTLOG</code>)."
+      ],
+      "resultado": "Dejamos de perder marcaciones por cortes de red y RR. HH. dejó de corregir faltas manualmente.",
+      "figura": "marc"
+    },
+    {
+      "id": "c-res",
+      "titulo": "Una resolución numerada sin firmas",
+      "icono": "stamp",
+      "cifra": {
+        "valor": 3,
+        "sufijo": "",
+        "unidad": "invariantes en backend"
+      },
+      "resumen": "Construí el módulo de Resoluciones y blindé su flujo legal.",
+      "logos": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "simulacion": "resolucion",
+      "problema": "Una resolución devuelta a borrador fue \"revivida\" por un recálculo de estado y se <b>numeró sin firmas ni V°B°</b>. Además, cada \"Notificar\" (o un doble clic) duplicaba hojas de notificación.",
+      "solucion": [
+        "Máquina de estados estricta: el recálculo no toca estados finales.",
+        "Numerar exige todos los V°B° del documento y anexos.",
+        "Una sola hoja de notificación; bloqueo antes de buscarla."
+      ],
+      "resultado": "Lección: en documentos con valor legal, las reglas van en el backend como <b>invariantes</b>, no en la interfaz.",
+      "figura": "res"
+    }
+  ],
+  "breves": [
+    {
+      "icono": "bug",
+      "titulo": "Un bug de Go resuelto con una línea",
+      "texto": "Fiber reutiliza buffers; un string sin copiar corrompía la cola. Fix: <code>Immutable: true</code>."
+    },
+    {
+      "icono": "hard-drive",
+      "titulo": "Backups más rápidos en secuencia",
+      "texto": "Paralelizar saturaba el NAS. Medí, secuencié y comprimí en streaming."
+    },
+    {
+      "icono": "copy-x",
+      "titulo": "Un backfill que inventaba tardanzas",
+      "texto": "Un proceso duplicado infló tardanzas; lo detecté y lo volví idempotente."
+    }
+  ],
+  "nota": "Casos publicados sin datos personales, números de documento ni información interna, conforme a la Ley N.° 29733 de Protección de Datos Personales y al deber de reserva."
+}

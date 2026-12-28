@@ -1,5 +1,10 @@
 /* Diagrama de arquitectura con iconos oficiales */
-.infra{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px}
+.infra{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.dg-cuerpo{padding:24px}
+.infra [hidden]{display:none!important}
+.accesos{display:flex;flex-wrap:wrap;gap:10px}
+.probar.sec{background:transparent;color:var(--text);border-color:var(--border)}
+.probar.sec:hover{border-color:var(--orange)}
 .infra .intro{margin:0;color:var(--muted);max-width:70ch}
 .infra .flujos{margin:16px 0}
 .infra .sb[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#171717}
@@ -17,7 +22,7 @@
 .z.ns{stroke:#5b8def;stroke-opacity:.45;fill:none}
 .z.aws{stroke:#d98a1f;fill:rgba(255,153,0,.06)}
 .ln path{fill:none;stroke:var(--muted);stroke-width:2;transition:opacity .3s}
-#punta path{fill:context-stroke;stroke:none}
+marker.punta path{fill:context-stroke;stroke:none}
 .ln.on path{stroke:var(--orange);stroke-width:3;stroke-dasharray:9 6;animation:fluir .7s linear infinite}
 @keyframes fluir{to{stroke-dashoffset:-15}}
 .nd{cursor:pointer;transition:opacity .3s}
@@ -27,8 +32,7 @@
 .nd.act .hit{stroke:var(--orange);fill:rgba(242,86,35,.12)}
 .nd .per{fill:none;stroke:var(--text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .foco .nd:not(.on){opacity:.3}.foco .ln:not(.on){opacity:.25}
-.infra .creditos{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .gente{display:flex;gap:12px;color:var(--text)}.gente svg{width:30px;height:30px}
 .lado>b{display:flex;align-items:center;gap:9px}.lado>b img{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.ln.on path{animation:none}}
-@media (max-width:640px){.infra{padding:18px 16px}}
+@media (max-width:640px){.dg-cuerpo{padding:18px 16px}}

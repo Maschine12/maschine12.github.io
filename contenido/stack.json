@@ -1,0 +1,149 @@
+[
+  {
+    "titulo": "Backend",
+    "icono": "server",
+    "tecnologias": [
+      "Go",
+      "Fiber",
+      "Gin",
+      "GORM",
+      "Python",
+      "Django",
+      "FastAPI",
+      "Java",
+      "Spring Boot",
+      "PHP",
+      "Laravel",
+      "C# / .NET",
+      "Node.js",
+      "Express",
+      "NestJS",
+      "APIs REST",
+      "GraphQL",
+      "gRPC",
+      "WebSockets",
+      "SSE",
+      "Kafka"
+    ]
+  },
+  {
+    "titulo": "Frontend y móvil",
+    "icono": "layout-dashboard",
+    "tecnologias": [
+      "Next.js",
+      "React",
+      "Angular",
+      "Vue",
+      "TypeScript",
+      "Astro",
+      "HTML",
+      "CSS",
+      "Sass",
+      "Tailwind",
+      "Flutter"
+    ]
+  },
+  {
+    "titulo": "Bases de datos",
+    "icono": "database",
+    "tecnologias": [
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
+      "MariaDB",
+      "SQLite",
+      "MongoDB",
+      "Redis",
+      "MinIO",
+      "Firebase",
+      "Supabase",
+      "pgAdmin"
+    ]
+  },
+  {
+    "titulo": "Análisis de datos",
+    "icono": "chart-column",
+    "tecnologias": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "Power BI"
+    ]
+  },
+  {
+    "titulo": "Nube (AWS)",
+    "icono": "cloud",
+    "tecnologias": [
+      "AWS EC2",
+      "AWS S3",
+      "S3 Glacier Deep Archive",
+      "OpenTofu"
+    ]
+  },
+  {
+    "titulo": "Servidores propios",
+    "icono": "server",
+    "tecnologias": [
+      "Proxmox VE",
+      "Linux",
+      "Almacenamiento SAN",
+      "Alta disponibilidad",
+      "WireGuard",
+      "Nginx"
+    ]
+  },
+  {
+    "titulo": "Contenedores y CI/CD",
+    "icono": "container",
+    "tecnologias": [
+      "Docker",
+      "k3s",
+      "Rancher",
+      "Argo CD",
+      "Helm",
+      "kubectl",
+      "Kustomize",
+      "kube-vip",
+      "Longhorn",
+      "CloudNativePG",
+      "Kyverno",
+      "Traefik",
+      "GitHub Actions",
+      "Forgejo"
+    ]
+  },
+  {
+    "titulo": "Observabilidad",
+    "icono": "activity",
+    "tecnologias": [
+      "Prometheus",
+      "Grafana",
+      "pprof"
+    ]
+  },
+  {
+    "titulo": "Seguridad",
+    "icono": "shield-check",
+    "tecnologias": [
+      "OpenID Connect",
+      "Zitadel",
+      "JWT",
+      "RBAC",
+      "PAdES",
+      "PKCS#11",
+      "Rust"
+    ]
+  },
+  {
+    "titulo": "Calidad y equipo",
+    "icono": "users",
+    "tecnologias": [
+      "Playwright",
+      "Scrum",
+      "Kanban",
+      "Jira",
+      "Inglés técnico (lectura)"
+    ]
+  }
+]
